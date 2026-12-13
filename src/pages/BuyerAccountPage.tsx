@@ -17,9 +17,13 @@ import {
   Trash2,
   Home,
   Briefcase,
-  CheckCircle2
+  CheckCircle2,
+  RotateCcw,
+  Star,
+  Lock
 } from 'lucide-react';
 import { StatusBadge } from '../components/common/StatusBadge';
+import { Order } from '../types';
 
 interface BuyerAccountPageProps {
   initialTab?: string;
@@ -29,11 +33,14 @@ interface BuyerAccountPageProps {
 export const BuyerAccountPage: React.FC<BuyerAccountPageProps> = ({ initialTab, navigate }) => {
   const {
     currentUser,
+    isAuthenticated,
+    openAuthModal,
     orders,
     cancelOrder,
     products,
     wishlist,
     addToCart,
+    setIsCartOpen,
     toggleWishlist,
     tickets,
     createTicket,
@@ -47,9 +54,17 @@ export const BuyerAccountPage: React.FC<BuyerAccountPageProps> = ({ initialTab, 
     showToast
   } = useApp();
 
+  const resolveTab = (t?: string): 'orders' | 'wishlist' | 'tickets' | 'addresses' => {
+    if (t && ['orders', 'wishlist', 'tickets', 'addresses'].includes(t)) {
+      return t as 'orders' | 'wishlist' | 'tickets' | 'addresses';
+    }
+    return 'orders';
+  };
+
   const [activeTab, setActiveTab] = useState<'orders' | 'wishlist' | 'tickets' | 'addresses'>(
-    (initialTab as 'orders' | 'wishlist' | 'tickets' | 'addresses') || 'orders'
+    resolveTab(initialTab)
   );
+  const [orderStatusFilter, setOrderStatusFilter] = useState<'ALL' | 'ACTIVE' | 'DELIVERED' | 'CANCELLED'>('ALL');
   const [selectedOrderTracking, setSelectedOrderTracking] = useState<any>(null);
   const [lookupInput, setLookupInput] = useState('');
   const [lookupResult, setLookupResult] = useState<any>(null);
@@ -73,8 +88,8 @@ export const BuyerAccountPage: React.FC<BuyerAccountPageProps> = ({ initialTab, 
   const [addrInstructions, setAddrInstructions] = useState('');
 
   useEffect(() => {
-    if (initialTab && ['orders', 'wishlist', 'tickets', 'addresses'].includes(initialTab)) {
-      setActiveTab(initialTab as 'orders' | 'wishlist' | 'tickets' | 'addresses');
+    if (initialTab) {
+      setActiveTab(resolveTab(initialTab));
     }
   }, [initialTab]);
 
@@ -132,9 +147,63 @@ export const BuyerAccountPage: React.FC<BuyerAccountPageProps> = ({ initialTab, 
     setIsOpeningTicket(false);
   };
 
+  const handleBuyAgain = (ord: Order) => {
+    let addedCount = 0;
+    ord.items.forEach((item) => {
+      const matched = products.find((p) => p.id === item.productId || p.name === item.productName);
+      if (matched && matched.stockQuantity > 0) {
+        addToCart(matched, item.quantity, false);
+        addedCount++;
+      }
+    });
+    if (addedCount > 0) {
+      setIsCartOpen(true);
+      showToast(`Added ${addedCount} item(s) from #${ord.orderNumber} to your bag.`);
+    } else {
+      showToast('Items from this order are currently unavailable.');
+    }
+  };
+
+  const filteredBuyerOrders = orders.filter((ord) => {
+    if (orderStatusFilter === 'ALL') return true;
+    if (orderStatusFilter === 'DELIVERED') return ord.status === 'DELIVERED';
+    if (orderStatusFilter === 'CANCELLED') return ord.status === 'CANCELLED';
+    return ord.status !== 'DELIVERED' && ord.status !== 'CANCELLED';
+  });
+
   return (
     <div className="bg-[#FAFAFA] min-h-screen py-8 pb-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        {!isAuthenticated && (
+          <div className="bg-[#15332B] text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                <Lock className="w-4 h-4" />
+              </div>
+              <div>
+                <h2 className="text-sm font-semibold">Sign in to access your personal order history</h2>
+                <p className="text-xs text-white/80 mt-0.5">
+                  Log in with your email and password to sync your orders, TCS tracking IDs, and saved addresses across sessions.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => openAuthModal({ tab: 'login' })}
+                className="px-4 py-2 bg-white text-[#15332B] hover:bg-[#F4F4F2] text-xs font-semibold rounded-lg"
+              >
+                Sign In
+              </button>
+              <button
+                onClick={() => openAuthModal({ tab: 'register' })}
+                className="px-4 py-2 bg-white/15 hover:bg-white/25 text-white text-xs font-medium rounded-lg"
+              >
+                Register
+              </button>
+            </div>
+          </div>
+        )}
+
         {/* Account Header */}
         <div className="bg-white p-6 rounded-2xl border border-[#E5E5E0] flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-center gap-4">
@@ -145,11 +214,11 @@ export const BuyerAccountPage: React.FC<BuyerAccountPageProps> = ({ initialTab, 
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="text-xl font-semibold text-[#141413] tracking-tight">{userName}</h1>
                 <span className="px-2 py-0.5 rounded bg-[#F4F4F2] border border-[#E5E5E0] text-[#15332B] text-[10px] font-semibold uppercase tracking-wider">
-                  {currentUser?.role || 'BUYER'}
+                  {currentUser?.role || 'GUEST'}
                 </span>
               </div>
               <p className="text-xs text-[#6B6A65] mt-1">
-                {currentUser?.email || 'guest@karakoramorigin.com'} • {currentUser?.phone || '+92 300 5551234'} • Primary: {deliveryCity}
+                {currentUser?.email || 'Sign in to link email'} • {currentUser?.phone || '+92 300 5551234'} • Primary: {deliveryCity}
               </p>
             </div>
           </div>
@@ -261,8 +330,30 @@ export const BuyerAccountPage: React.FC<BuyerAccountPageProps> = ({ initialTab, 
               )}
             </div>
 
-            {orders.length > 0 ? (
-              orders.map((ord) => {
+            {/* Daraz-Style Order Filter Pills */}
+            <div className="flex flex-wrap gap-2 text-xs font-medium">
+              {[
+                { id: 'ALL', label: `All Orders (${orders.length})` },
+                { id: 'ACTIVE', label: 'To Receive / In Transit' },
+                { id: 'DELIVERED', label: 'Delivered' },
+                { id: 'CANCELLED', label: 'Cancelled' }
+              ].map((st) => (
+                <button
+                  key={st.id}
+                  onClick={() => setOrderStatusFilter(st.id as any)}
+                  className={`px-3.5 py-1.5 rounded-lg border transition-colors ${
+                    orderStatusFilter === st.id
+                      ? 'bg-[#15332B] text-white border-[#15332B]'
+                      : 'bg-white text-[#6B6A65] border-[#E5E5E0] hover:text-[#141413]'
+                  }`}
+                >
+                  {st.label}
+                </button>
+              ))}
+            </div>
+
+            {filteredBuyerOrders.length > 0 ? (
+              filteredBuyerOrders.map((ord) => {
                 const shipment = ord.shipments?.[0];
                 const tcsTrackingId = shipment?.trackingNumber;
                 return (
@@ -329,35 +420,59 @@ export const BuyerAccountPage: React.FC<BuyerAccountPageProps> = ({ initialTab, 
                     </div>
 
                     <div className="space-y-3">
-                      {ord.items.map((item) => (
-                        <div key={item.id} className="flex gap-3.5 items-center">
-                          <img
-                            src={item.productImage}
-                            alt={item.productName}
-                            className="w-14 h-14 rounded-xl object-cover bg-[#F4F4F2] border border-[#E5E5E0] shrink-0"
-                          />
-                          <div className="flex-1 min-w-0">
-                            <h4 className="font-medium text-[#141413] text-xs sm:text-sm truncate">{item.productName}</h4>
-                            <div className="text-[11px] text-[#6B6A65] flex flex-wrap items-center gap-2 mt-0.5">
-                              <span>Qty: {item.quantity}</span>
-                              <span>•</span>
-                              <span>Store: {item.sellerName}</span>
-                              {item.traceCode && (
-                                <button
-                                  onClick={() => navigate('trace', item.traceCode)}
-                                  className="text-[#15332B] font-medium hover:underline flex items-center gap-1 ml-1"
-                                >
-                                  <QrCode className="w-3 h-3" />
-                                  <span>Trace Provenance</span>
-                                </button>
-                              )}
+                      {ord.items.map((item) => {
+                        const matchedProduct = products.find(
+                          (p) => p.id === item.productId || p.name === item.productName
+                        );
+                        return (
+                          <div key={item.id} className="flex gap-3.5 items-center">
+                            <img
+                              src={item.productImage}
+                              alt={item.productName}
+                              onClick={() => matchedProduct && navigate('product', matchedProduct.slug)}
+                              className={`w-14 h-14 rounded-xl object-cover bg-[#F4F4F2] border border-[#E5E5E0] shrink-0 ${
+                                matchedProduct ? 'cursor-pointer' : ''
+                              }`}
+                            />
+                            <div className="flex-1 min-w-0">
+                              <h4
+                                onClick={() => matchedProduct && navigate('product', matchedProduct.slug)}
+                                className={`font-medium text-[#141413] text-xs sm:text-sm truncate ${
+                                  matchedProduct ? 'cursor-pointer hover:text-[#15332B]' : ''
+                                }`}
+                              >
+                                {item.productName}
+                              </h4>
+                              <div className="text-[11px] text-[#6B6A65] flex flex-wrap items-center gap-2 mt-0.5">
+                                <span>Qty: {item.quantity}</span>
+                                <span>•</span>
+                                <span>Store: {item.sellerName}</span>
+                                {item.traceCode && (
+                                  <button
+                                    onClick={() => navigate('trace', item.traceCode)}
+                                    className="text-[#15332B] font-medium hover:underline flex items-center gap-1 ml-1"
+                                  >
+                                    <QrCode className="w-3 h-3" />
+                                    <span>Trace Provenance</span>
+                                  </button>
+                                )}
+                                {ord.status === 'DELIVERED' && matchedProduct && (
+                                  <button
+                                    onClick={() => navigate('product', matchedProduct.slug)}
+                                    className="text-amber-700 font-medium hover:underline flex items-center gap-1 ml-1"
+                                  >
+                                    <Star className="w-3 h-3" />
+                                    <span>Write Review</span>
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                            <div className="font-semibold text-[#141413] sm:text-sm text-right tabular-nums">
+                              {formatPrice(item.totalPricePKR)}
                             </div>
                           </div>
-                          <div className="font-semibold text-[#141413] sm:text-sm text-right tabular-nums">
-                            {formatPrice(item.totalPricePKR)}
-                          </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
 
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#E5E5E0] pt-3 bg-[#FAFAFA] -mx-5 -mb-5 p-4 rounded-b-2xl">
@@ -377,6 +492,14 @@ export const BuyerAccountPage: React.FC<BuyerAccountPageProps> = ({ initialTab, 
 
                       <div className="flex flex-wrap gap-2">
                         <button
+                          onClick={() => handleBuyAgain(ord)}
+                          className="px-3.5 py-2 bg-white border border-[#E5E5E0] hover:border-[#15332B] text-[#141413] font-medium rounded-xl flex items-center gap-1.5 transition-colors"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5 text-[#15332B]" />
+                          <span>Buy Again</span>
+                        </button>
+
+                        <button
                           onClick={() => setSelectedOrderTracking(ord)}
                           className="px-4 py-2 bg-[#15332B] hover:bg-[#1D463B] text-white font-medium rounded-xl flex items-center gap-1.5 transition-colors"
                         >
@@ -387,7 +510,7 @@ export const BuyerAccountPage: React.FC<BuyerAccountPageProps> = ({ initialTab, 
                         {ord.status === 'CONFIRMED' && (
                           <button
                             onClick={() => cancelOrder(ord.id)}
-                            className="px-3.5 py-2 bg-white border border-[#E5E5E0] hover:bg-[#F4F4F2] text-[#141413] font-medium rounded-xl transition-colors"
+                            className="px-3.5 py-2 bg-white border border-[#E5E5E0] hover:bg-rose-50 text-rose-700 font-medium rounded-xl transition-colors"
                           >
                             Cancel Order
                           </button>
@@ -400,7 +523,9 @@ export const BuyerAccountPage: React.FC<BuyerAccountPageProps> = ({ initialTab, 
             ) : (
               <div className="bg-white rounded-2xl p-12 text-center border border-[#E5E5E0]">
                 <Package className="w-10 h-10 text-[#9B9A94] mx-auto mb-3" />
-                <h3 className="font-medium text-[#141413] text-sm">You haven't placed any orders yet</h3>
+                <h3 className="font-medium text-[#141413] text-sm">
+                  {orders.length > 0 ? 'No orders match this status filter' : "You haven't placed any orders yet"}
+                </h3>
                 <button
                   onClick={() => navigate('shop')}
                   className="mt-4 px-5 py-2.5 bg-[#15332B] text-white font-medium rounded-xl text-xs hover:bg-[#1D463B] transition-colors"

@@ -25,20 +25,21 @@ export const ShopPage: React.FC<ShopPageProps> = ({ initialCategory, navigate })
   const [minPrice, setMinPrice] = useState<string>('');
   const [maxPrice, setMaxPrice] = useState<string>('');
   const [selectedGrade, setSelectedGrade] = useState<string>('ALL');
+  const [dealsOnly, setDealsOnly] = useState<boolean>(false);
+  const [inStockOnly, setInStockOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<'POPULARITY' | 'PRICE_ASC' | 'PRICE_DESC' | 'RATING' | 'NEWEST'>('POPULARITY');
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   useEffect(() => {
-    if (initialCategory) {
-      setSelectedCategory(initialCategory);
-    }
-  }, [initialCategory]);
+    setSelectedCategory(initialCategory || (searchCategory !== 'ALL' ? searchCategory : 'ALL'));
+  }, [initialCategory, searchCategory]);
 
   const categories = [
     { label: 'All Categories', value: 'ALL' },
     { label: 'Pure Salajeet', value: 'SALAJEET' },
     { label: 'Organic Dry Fruits', value: 'MOUNTAIN_FOODS' },
-    { label: 'Honey & Natural Wellness', value: 'NATURAL_WELLNESS' }
+    { label: 'Honey & Natural Wellness', value: 'NATURAL_WELLNESS' },
+    { label: 'Seasonal Specials', value: 'SEASONAL_SPECIALS' }
   ];
 
   const districts = ['ALL', 'Hunza', 'Skardu', 'Shigar', 'Nagar', 'Ghizer', 'Astore', 'Gilgit'];
@@ -61,6 +62,9 @@ export const ShopPage: React.FC<ShopPageProps> = ({ initialCategory, navigate })
           return false;
         }
 
+        if (inStockOnly && p.stockQuantity <= 0) return false;
+        if (dealsOnly && !(p.compareAtPricePKR && p.compareAtPricePKR > p.pricePKR)) return false;
+
         if (minPrice && p.pricePKR < Number(minPrice)) return false;
         if (maxPrice && p.pricePKR > Number(maxPrice)) return false;
 
@@ -79,12 +83,14 @@ export const ShopPage: React.FC<ShopPageProps> = ({ initialCategory, navigate })
         if (sortBy === 'NEWEST') return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
         return b.reviewCount - a.reviewCount;
       });
-  }, [products, sellers, selectedCategory, selectedDistrict, selectedGrade, minPrice, maxPrice, searchQuery, sortBy]);
+  }, [products, sellers, selectedCategory, selectedDistrict, selectedGrade, inStockOnly, dealsOnly, minPrice, maxPrice, searchQuery, sortBy]);
 
   const clearAllFilters = () => {
     setSelectedCategory('ALL');
     setSelectedDistrict('ALL');
     setSelectedGrade('ALL');
+    setInStockOnly(false);
+    setDealsOnly(false);
     setMinPrice('');
     setMaxPrice('');
     setSearchQuery('');
@@ -240,6 +246,27 @@ export const ShopPage: React.FC<ShopPageProps> = ({ initialCategory, navigate })
                 className="w-full py-1.5 px-3 bg-[#FAFAFA] border border-[#E5E5E0] rounded-lg text-xs text-[#141413] focus:outline-none focus:border-[#15332B]"
               />
             </div>
+          </div>
+
+          <div className="space-y-2 pt-3 border-t border-[#E5E5E0] text-xs">
+            <label className="flex items-center gap-2 cursor-pointer text-[#141413]">
+              <input
+                type="checkbox"
+                checked={dealsOnly}
+                onChange={(e) => setDealsOnly(e.target.checked)}
+                className="rounded border-[#E5E5E0] text-[#15332B] focus:ring-[#15332B]"
+              />
+              <span>On Sale / Flash Deals Only</span>
+            </label>
+            <label className="flex items-center gap-2 cursor-pointer text-[#141413]">
+              <input
+                type="checkbox"
+                checked={inStockOnly}
+                onChange={(e) => setInStockOnly(e.target.checked)}
+                className="rounded border-[#E5E5E0] text-[#15332B] focus:ring-[#15332B]"
+              />
+              <span>In Stock Only</span>
+            </label>
           </div>
         </aside>
 

@@ -618,7 +618,11 @@ export const dbRepo = {
     }
 
     if (user.role === 'BUYER') {
-      return db.orders.filter((o) => o.buyerId === user.userId);
+      return db.orders.filter(
+        (o) =>
+          o.buyerId === user.userId ||
+          (o.buyerEmail && user.email && o.buyerEmail.toLowerCase() === user.email.toLowerCase())
+      );
     }
 
     return [];

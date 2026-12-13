@@ -6,6 +6,7 @@ import { Footer } from './components/layout/Footer';
 import { Toast } from './components/common/Toast';
 import { CartDrawer } from './components/cart/CartDrawer';
 import { PortalGate } from './components/common/PortalGate';
+import { AuthModal } from './components/common/AuthModal';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { UserRole } from './types';
 import { ShieldCheck, Lock, ArrowLeft, LogOut, ExternalLink, KeyRound, Eye, EyeOff } from 'lucide-react';
@@ -293,7 +294,14 @@ const AdminRouterShell: React.FC<{ navigate: (route: string, param?: string) => 
 };
 
 const MainContent: React.FC = () => {
-  const { setPortal } = useApp();
+  const {
+    setPortal,
+    authModalOpen,
+    authModalTab,
+    authModalReason,
+    authModalOnSuccess,
+    closeAuthModal
+  } = useApp();
   const initialParsed = parsePathToRoute(window.location.pathname);
   const [currentRoute, setCurrentRoute] = useState<string>(initialParsed.route);
   const [routeParam, setRouteParam] = useState<string | undefined>(initialParsed.param);
@@ -364,6 +372,13 @@ const MainContent: React.FC = () => {
       <Footer navigate={navigate} setPortal={setPortal} />
       <CartDrawer navigate={navigate} />
       <MobileBottomNav currentRoute={currentRoute} navigate={navigate} />
+      <AuthModal
+        isOpen={authModalOpen}
+        onClose={closeAuthModal}
+        initialTab={authModalTab}
+        reason={authModalReason}
+        onSuccess={authModalOnSuccess}
+      />
       <Toast />
     </div>
   );

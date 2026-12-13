@@ -13,7 +13,8 @@ import {
   ArrowRight,
   Banknote,
   RotateCcw,
-  X
+  X,
+  Star
 } from 'lucide-react';
 import { ProductCard } from '../components/common/ProductCard';
 import { SEED_TRACEABILITY_RECORDS } from '../data/seedData';
@@ -22,6 +23,19 @@ interface ProductDetailPageProps {
   slug: string;
   navigate: (route: string, param?: string) => void;
 }
+
+const DELIVERY_CITIES = [
+  'Islamabad, Pakistan',
+  'Lahore, Pakistan',
+  'Karachi, Pakistan',
+  'Rawalpindi, Pakistan',
+  'Peshawar, Pakistan',
+  'Multan, Pakistan',
+  'Faisalabad, Pakistan',
+  'Gilgit, Gilgit-Baltistan',
+  'Skardu, Gilgit-Baltistan',
+  'Quetta, Pakistan'
+];
 
 export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, navigate }) => {
   const {
@@ -36,6 +50,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, navi
     qas,
     askQuestion,
     currentUser,
+    isAuthenticated,
+    openAuthModal,
+    deliveryCity,
+    setDeliveryCity,
     setIsCartOpen,
     showToast,
     setPortal
@@ -95,6 +113,18 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, navi
   const handleBuyNow = () => {
     addToCart(product, quantity, false);
     setIsCartOpen(false);
+    if (!isAuthenticated) {
+      openAuthModal({
+        tab: 'login',
+        reason: 'Please sign in with your email and password to complete your purchase.',
+        onSuccess: () => {
+          setIsCartOpen(false);
+          setPortal('customer');
+          navigate('checkout');
+        }
+      });
+      return;
+    }
     setPortal('customer');
     navigate('checkout');
   };
@@ -126,7 +156,11 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, navi
     showToast('Review published.');
   };
 
-  const allImages = [product.mainImage, ...(product.galleryImages || [])].filter(Boolean);
+  const allImages = Array.from(new Set([product.mainImage, ...(product.galleryImages || [])].filter(Boolean)));
+  const hasDiscount = Boolean(product.compareAtPricePKR && product.compareAtPricePKR > product.pricePKR);
+  const discountPercent = hasDiscount
+    ? Math.round(((product.compareAtPricePKR! - product.pricePKR) / product.compareAtPricePKR!) * 100)
+    : 0;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 font-sans pb-24">
@@ -209,23 +243,61 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, navi
               {product.name}
             </h1>
 
+            <div className="flex flex-wrap items-center gap-3 text-xs">
+              <button
+                type="button"
+                onClick={() => setActiveTab('REVIEWS')}
+                className="inline-flex items-center gap-1 text-[#141413] font-medium hover:text-[#15332B]"
+              >
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                <span>{(product.rating || 5).toFixed(1)}</span>
+                <span className="text-[#6E6E6A]">({productReviews.length || product.reviewCount || 0} Reviews)</span>
+              </button>
+              <span className="text-[#E5E5E0]">|</span>
+              <button
+                type="button"
+                onClick={() => setActiveTab('QA')}
+                className="text-[#15332B] hover:underline font-medium"
+              >
+                {productQAs.length} Answered Questions
+              </button>
+              {product.weightGrams && (
+                <>
+                  <span className="text-[#E5E5E0]">|</span>
+                  <span className="font-mono text-[#6E6E6A]">{product.weightGrams}g Net Pack</span>
+                </>
+              )}
+            </div>
+
             <p className="text-sm text-[#6E6E6A] leading-relaxed">{product.shortDescription}</p>
           </div>
 
           <div className="pt-4 border-t border-[#E5E5E0]">
-            <div className="flex items-baseline gap-3 tabular-nums">
+            <div className="flex items-baseline gap-3 tabular-nums flex-wrap">
               <span className="text-3xl font-semibold text-[#141413]">
                 {formatPrice(product.pricePKR)}
               </span>
-              {product.compareAtPricePKR && product.compareAtPricePKR > product.pricePKR && (
-                <span className="text-sm text-[#6E6E6A] line-through">
-                  {formatPrice(product.compareAtPricePKR)}
-                </span>
+              {hasDiscount && (
+                <>
+                  <span className="text-sm text-[#6E6E6A] line-through">
+                    {formatPrice(product.compareAtPricePKR!)}
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-[#15332B] text-white text-xs font-mono font-semibold">
+                    -{discountPercent}%
+                  </span>
+                </>
               )}
             </div>
             <p className="text-xs text-[#6E6E6A] mt-1.5 flex items-center gap-1.5">
               <Truck className="w-3.5 h-3.5" />
-              <span>Insured TCS Air Express • {product.stockQuantity} in stock</span>
+              <span>
+                Insured TCS Air Express •{' '}
+                {product.stockQuantity > 0 ? (
+                  <strong className="text-emerald-700 font-medium">{product.stockQuantity} in stock</strong>
+                ) : (
+                  <strong className="text-rose-700 font-medium">Out of stock</strong>
+                )}
+              </span>
             </p>
           </div>
 
@@ -269,15 +341,29 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, navi
 
           {/* Daraz-style Delivery & COD Service Assurance */}
           <div className="p-4 rounded-xl bg-white border border-[#E5E5E0] space-y-3 text-xs">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E6A]">
-              Delivery &amp; Service
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6E6E6A]">
+                Delivery &amp; Service
+              </span>
+              <select
+                value={deliveryCity}
+                onChange={(e) => setDeliveryCity(e.target.value)}
+                className="px-2 py-1 rounded bg-[#FAFAFA] border border-[#E5E5E0] text-[11px] font-medium text-[#141413] focus:outline-none focus:border-[#15332B]"
+                aria-label="Select delivery city"
+              >
+                {DELIVERY_CITIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
             </div>
             <div className="flex items-start gap-2.5">
               <Truck className="w-4 h-4 text-[#15332B] shrink-0 mt-0.5" />
               <div className="flex-1 flex items-center justify-between gap-2">
                 <div>
-                  <div className="font-medium text-[#141413]">Standard Delivery (TCS Express)</div>
-                  <div className="text-[11px] text-[#6E6E6A]">Guaranteed in 3–5 business days across Pakistan</div>
+                  <div className="font-medium text-[#141413]">Standard Delivery to {deliveryCity.split(',')[0]}</div>
+                  <div className="text-[11px] text-[#6E6E6A]">Guaranteed in 3–5 business days via TCS Express</div>
                 </div>
                 <span className="font-mono font-semibold text-[#141413] shrink-0">
                   {product.pricePKR >= 5000 ? 'Free' : formatPrice(250)}
@@ -467,7 +553,17 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, navi
                   <p className="text-xs text-[#6E6E6A]">Feedback from verified buyers</p>
                 </div>
                 <button
-                  onClick={() => setShowReviewModal(true)}
+                  onClick={() => {
+                    if (!isAuthenticated) {
+                      openAuthModal({
+                        tab: 'login',
+                        reason: 'Sign in with your email and password to write a verified customer review.',
+                        onSuccess: () => setShowReviewModal(true)
+                      });
+                      return;
+                    }
+                    setShowReviewModal(true);
+                  }}
                   className="px-4 py-2 rounded-lg bg-[#15332B] text-white text-xs font-medium hover:bg-[#0F241E]"
                 >
                   Write a Review

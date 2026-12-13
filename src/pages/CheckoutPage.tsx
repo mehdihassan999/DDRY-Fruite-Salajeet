@@ -11,9 +11,12 @@ import {
   Plus,
   ShoppingBag,
   ArrowLeft,
-  Tag
+  Tag,
+  Lock,
+  Trash2
 } from 'lucide-react';
 import { Order, PaymentMethod, SavedAddress } from '../types';
+import { ProductCard } from '../components/common/ProductCard';
 
 interface CheckoutPageProps {
   navigate: (route: string, param?: string) => void;
@@ -32,11 +35,17 @@ const PAKISTAN_PROVINCES: Record<string, string[]> = {
 export const CheckoutPage: React.FC<CheckoutPageProps> = ({ navigate }) => {
   const {
     cart,
+    products,
+    sellers,
     cartSubtotalPKR,
     updateCartQuantity,
+    removeFromCart,
     currentUser,
+    isAuthenticated,
+    openAuthModal,
     savedAddresses,
     addSavedAddress,
+    vouchers,
     appliedVoucher,
     applyVoucher,
     removeVoucher,
@@ -131,6 +140,14 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ navigate }) => {
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
+
+    if (!isAuthenticated) {
+      openAuthModal({
+        tab: 'login',
+        reason: 'Please sign in with your email and password before placing an order.'
+      });
+      return;
+    }
 
     const resolvedCity = city === 'OTHER' ? customCity.trim() : city;
 
@@ -282,20 +299,119 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ navigate }) => {
   }
 
   if (cart.length === 0) {
+    const recommendedProducts = products
+      .filter((p) => {
+        if (p.status !== 'APPROVED' || p.stockQuantity <= 0) return false;
+        const s = sellers.find((sel) => sel.id === p.sellerId);
+        return !s || s.status === 'APPROVED';
+      })
+      .slice(0, 4);
+
     return (
-      <div className="bg-[#FAFAFA] min-h-screen py-20 px-4 text-center font-sans">
-        <div className="max-w-md mx-auto bg-white rounded-2xl border border-[#E5E5E0] p-8 space-y-4">
-          <ShoppingBag className="w-10 h-10 text-[#6E6E6A]/50 mx-auto" />
-          <h2 className="text-xl font-semibold text-[#141413]">Your checkout bag is empty</h2>
-          <p className="text-xs text-[#6E6E6A]">
-            Add Pure Salajeet, sun-dried apricots, walnuts, or mountain honey before proceeding to Cash on Delivery checkout.
-          </p>
-          <button
-            onClick={() => navigate('shop')}
-            className="px-6 py-2.5 bg-[#15332B] text-white text-sm font-medium rounded-xl hover:bg-[#0F241E]"
-          >
-            Browse Catalog
-          </button>
+      <div className="bg-[#FAFAFA] min-h-screen py-12 px-4 sm:px-6 lg:px-8 font-sans pb-24">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="max-w-lg mx-auto bg-white rounded-2xl border border-[#E5E5E0] p-8 text-center space-y-4">
+            <ShoppingBag className="w-10 h-10 text-[#6E6E6A]/50 mx-auto" />
+            <h2 className="text-xl font-semibold text-[#141413]">Your shopping bag is empty</h2>
+            <p className="text-xs text-[#6E6E6A] leading-relaxed">
+              Add Pure Salajeet, sun-dried apricots, walnuts, or mountain honey to your bag to continue to Cash on Delivery checkout.
+            </p>
+            <button
+              onClick={() => navigate('shop')}
+              className="px-6 py-2.5 bg-[#15332B] text-white text-sm font-medium rounded-xl hover:bg-[#0F241E] transition-colors"
+            >
+              Continue Shopping
+            </button>
+          </div>
+
+          {recommendedProducts.length > 0 && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold text-[#141413]">Just For You — Popular Picks</h3>
+                <button
+                  onClick={() => navigate('shop')}
+                  className="text-xs font-medium text-[#15332B] hover:underline"
+                >
+                  View all products
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {recommendedProducts.map((p) => (
+                  <ProductCard
+                    key={p.id}
+                    product={p}
+                    onSelect={(s) => navigate('product', s)}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated || !currentUser) {
+    return (
+      <div className="bg-[#FAFAFA] min-h-[75vh] py-16 px-4 flex items-center justify-center font-sans">
+        <div className="max-w-md w-full bg-white rounded-2xl border border-[#E5E5E0] p-8 text-center space-y-5 shadow-sm">
+          <div className="w-12 h-12 rounded-xl bg-[#15332B]/10 text-[#15332B] flex items-center justify-center mx-auto">
+            <Lock className="w-5 h-5" />
+          </div>
+          <div className="space-y-1.5">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#15332B] font-semibold">
+              Step 1 of 2 • Account Verification
+            </span>
+            <h2 className="text-xl font-semibold text-[#141413]">
+              Sign In to Complete Your Purchase
+            </h2>
+            <p className="text-xs text-[#6E6E6A] leading-relaxed">
+              Please sign in with your email and password (or create a free account) to place your Cash on Delivery order and track TCS shipping updates.
+            </p>
+          </div>
+
+          <div className="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E0] text-xs flex items-center justify-between">
+            <span className="text-[#6E6E6A]">
+              Bag ({cart.reduce((s, i) => s + i.quantity, 0)} items)
+            </span>
+            <span className="font-mono font-semibold text-[#15332B]">
+              {formatPrice(cartSubtotalPKR)}
+            </span>
+          </div>
+
+          <div className="space-y-2.5 pt-1">
+            <button
+              type="button"
+              onClick={() =>
+                openAuthModal({
+                  tab: 'login',
+                  reason: 'Sign in with your email and password to proceed with Cash on Delivery checkout.'
+                })
+              }
+              className="w-full py-3 bg-[#15332B] hover:bg-[#0F241E] text-white font-semibold text-sm rounded-xl transition-colors"
+            >
+              Sign In with Email &amp; Password
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                openAuthModal({
+                  tab: 'register',
+                  reason: 'Create a buyer account to complete your purchase.'
+                })
+              }
+              className="w-full py-2.5 bg-[#F4F4F2] hover:bg-[#E5E5E0] text-[#141413] font-medium text-xs rounded-xl transition-colors"
+            >
+              Create New Buyer Account
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('shop')}
+              className="w-full py-2 text-xs text-[#6E6E6A] hover:text-[#141413]"
+            >
+              ← Return to Shopping
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -644,6 +760,14 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ navigate }) => {
                     <div className="font-mono font-semibold text-sm text-[#141413] tabular-nums w-24 text-right">
                       {formatPrice(item.unitPricePKR * item.quantity)}
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => removeFromCart(item.productId)}
+                      className="text-[#6E6E6A] hover:text-rose-600 p-1"
+                      aria-label="Remove item"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
                   </div>
                 ))}
               </div>
@@ -701,6 +825,26 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ navigate }) => {
                   >
                     Apply
                   </button>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {vouchers.map((v) => (
+                    <button
+                      key={v.code}
+                      type="button"
+                      onClick={() => {
+                        const res = applyVoucher(v.code);
+                        if (!res.success) setVoucherError(res.message);
+                        else {
+                          setVoucherError(null);
+                          showToast(res.message);
+                        }
+                      }}
+                      className="px-2 py-1 rounded bg-[#FAFAFA] border border-[#E5E5E0] hover:border-[#15332B] text-[10px] font-mono text-[#15332B]"
+                      title={v.description}
+                    >
+                      {v.code}
+                    </button>
+                  ))}
                 </div>
                 {voucherError && <p className="text-xs text-rose-600">{voucherError}</p>}
                 {appliedVoucher && (

@@ -11,20 +11,38 @@ import {
   Package,
   Heart,
   QrCode,
-  Globe
+  Globe,
+  MapPin,
+  Bell,
+  Truck,
+  ShieldCheck
 } from 'lucide-react';
 import { CurrencyCode, PortalType } from '../../types';
-import { AuthModal } from '../common/AuthModal';
 
 interface NavbarProps {
   currentRoute: string;
   navigate: (route: string, param?: string) => void;
 }
 
+const DELIVERY_CITIES = [
+  'Islamabad, Pakistan',
+  'Lahore, Pakistan',
+  'Karachi, Pakistan',
+  'Rawalpindi, Pakistan',
+  'Peshawar, Pakistan',
+  'Multan, Pakistan',
+  'Faisalabad, Pakistan',
+  'Quetta, Pakistan',
+  'Gilgit, GB',
+  'Skardu, GB'
+];
+
 export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
   const {
     setPortal,
     currentUser,
+    isAuthenticated,
+    openAuthModal,
     logout,
     currency,
     setCurrency,
@@ -34,19 +52,34 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
     wishlist,
     searchQuery,
     setSearchQuery,
+    setSearchCategory,
     products,
-    sellers
+    sellers,
+    deliveryCity,
+    setDeliveryCity,
+    notifications,
+    markNotificationRead,
+    markAllNotificationsRead
   } = useApp();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountDropdownOpen, setAccountDropdownOpen] = useState(false);
   const [currencyDropdownOpen, setCurrencyDropdownOpen] = useState(false);
+  const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
   const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
-  const [authModalOpen, setAuthModalOpen] = useState(false);
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
+  const notifRef = useRef<HTMLDivElement>(null);
   const currencies: CurrencyCode[] = ['PKR', 'USD', 'AED', 'GBP', 'EUR'];
+
+  const unreadNotifs = notifications.filter((n) => !n.isRead && !n.read);
+  const isAdminUser = Boolean(
+    currentUser &&
+      ['SUPER_ADMIN', 'ADMIN', 'OPERATIONS_MANAGER', 'QUALITY_MANAGER', 'FINANCE_MANAGER', 'CUSTOMER_SUPPORT'].includes(
+        currentUser.role
+      )
+  );
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -56,19 +89,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
       if (accountRef.current && !accountRef.current.contains(event.target as Node)) {
         setAccountDropdownOpen(false);
       }
+      if (notifRef.current && !notifRef.current.contains(event.target as Node)) {
+        setNotifDropdownOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const openAuth = () => {
-    setAuthModalOpen(true);
+  const openAuth = (tab: 'login' | 'register' = 'login') => {
     setAccountDropdownOpen(false);
+    openAuthModal({ tab });
   };
 
-  const handlePortalSwitch = (targetPortal: PortalType, routeName: string) => {
+  const handlePortalSwitch = (targetPortal: PortalType, routeName: string, param?: string) => {
     setPortal(targetPortal);
-    navigate(routeName);
+    navigate(routeName, param);
     setAccountDropdownOpen(false);
     setMobileMenuOpen(false);
   };
@@ -97,6 +133,59 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#E5E5E0] font-sans">
+      {/* Top Daraz-Style Delivery & Quick Utility Bar */}
+      <div className="bg-[#15332B] text-white/90 text-[11px] border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <label className="flex items-center gap-1 text-white/90 shrink-0">
+              <MapPin className="w-3 h-3 text-emerald-300" />
+              <span className="hidden sm:inline text-white/70">Deliver to:</span>
+              <select
+                value={deliveryCity}
+                onChange={(e) => setDeliveryCity(e.target.value)}
+                aria-label="Delivery city"
+                className="bg-transparent text-white font-medium focus:outline-none cursor-pointer pr-1"
+              >
+                {DELIVERY_CITIES.map((city) => (
+                  <option key={city} value={city} className="text-[#141413] bg-white">
+                    {city}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <span className="hidden md:inline text-white/30">|</span>
+            <span className="hidden md:inline-flex items-center gap-1 text-white/80 truncate">
+              <Truck className="w-3 h-3 text-emerald-300 shrink-0" />
+              <span>Free TCS Delivery above Rs. 5,000 • Cash on Delivery Nationwide</span>
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0 text-[11px]">
+            <button
+              onClick={() => handlePortalSwitch('customer', 'account', 'orders')}
+              className="hover:text-white transition-colors whitespace-nowrap"
+            >
+              Track Order
+            </button>
+            <button
+              onClick={() => handlePortalSwitch('customer', 'wholesale')}
+              className="hidden sm:inline hover:text-white transition-colors whitespace-nowrap"
+            >
+              Wholesale
+            </button>
+            {isAdminUser && (
+              <button
+                onClick={() => handlePortalSwitch('admin', 'admin')}
+                className="inline-flex items-center gap-1 text-emerald-300 hover:text-white font-medium whitespace-nowrap"
+              >
+                <ShieldCheck className="w-3 h-3" />
+                <span>Admin Panel</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Zone 1: Brand + Primary Nav Links */}
         <div className="flex items-center gap-7 min-w-0">
@@ -123,6 +212,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
           <nav className="hidden lg:flex items-center gap-5 text-sm font-medium text-[#6E6E6A]">
             <button
               onClick={() => {
+                setSearchCategory('ALL');
+                setSearchQuery('');
                 setPortal('customer');
                 navigate('shop');
               }}
@@ -234,8 +325,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
           )}
         </div>
 
-        {/* Zone 3: Currency, Account & Portals, Bag */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {/* Zone 3: Currency, Notifications, Account & Panels, Bag */}
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           {/* Currency Selector */}
           <div className="relative hidden sm:block">
             <button
@@ -267,6 +358,70 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
             )}
           </div>
 
+          {/* Notifications Bell (Authenticated Users) */}
+          {isAuthenticated && (
+            <div ref={notifRef} className="relative hidden sm:block">
+              <button
+                onClick={() => setNotifDropdownOpen(!notifDropdownOpen)}
+                aria-label="Notifications"
+                className="relative h-9 w-9 rounded-lg border border-[#E5E5E0] bg-white hover:bg-[#F4F4F2] flex items-center justify-center text-[#141413] transition-colors"
+              >
+                <Bell className="w-4 h-4 text-[#15332B]" />
+                {unreadNotifs.length > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center tabular-nums">
+                    {unreadNotifs.length}
+                  </span>
+                )}
+              </button>
+
+              {notifDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-72 bg-white rounded-xl shadow-lg border border-[#E5E5E0] py-2 text-xs z-50">
+                  <div className="px-3.5 py-2 border-b border-[#E5E5E0] flex items-center justify-between">
+                    <span className="font-semibold text-[#141413]">Notifications</span>
+                    {unreadNotifs.length > 0 && (
+                      <button
+                        onClick={() => markAllNotificationsRead()}
+                        className="text-[11px] text-[#15332B] hover:underline font-medium"
+                      >
+                        Mark all read
+                      </button>
+                    )}
+                  </div>
+                  <div className="max-h-64 overflow-y-auto divide-y divide-[#E5E5E0]/60">
+                    {notifications.length > 0 ? (
+                      notifications.slice(0, 6).map((n) => {
+                        const isUnread = !n.isRead && !n.read;
+                        return (
+                          <button
+                            key={n.id}
+                            onClick={() => {
+                              markNotificationRead(n.id);
+                              setNotifDropdownOpen(false);
+                              navigate('account', 'orders');
+                            }}
+                            className={`w-full text-left px-3.5 py-2.5 hover:bg-[#FAFAFA] space-y-0.5 ${
+                              isUnread ? 'bg-[#F4F4F2]/60' : ''
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-semibold text-[#141413] truncate">{n.title}</span>
+                              {isUnread && <span className="w-1.5 h-1.5 rounded-full bg-[#15332B] shrink-0" />}
+                            </div>
+                            <p className="text-[11px] text-[#6E6E6A] line-clamp-2">{n.message}</p>
+                          </button>
+                        );
+                      })
+                    ) : (
+                      <div className="px-3.5 py-6 text-center text-[#6E6E6A]">
+                        No notifications yet. Order &amp; TCS updates will appear here.
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Account & Panels Menu */}
           <div ref={accountRef} className="relative">
             <button
@@ -294,14 +449,22 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
                   <div className="px-4 py-3 border-b border-[#E5E5E0] space-y-2">
                     <p className="font-semibold text-[#141413]">Welcome to SARO</p>
                     <p className="text-[11px] text-[#6E6E6A]">
-                      Sign in to track Cash on Delivery orders &amp; saved addresses.
+                      Sign in with email &amp; password to order and track TCS shipments.
                     </p>
-                    <button
-                      onClick={() => openAuth()}
-                      className="w-full py-2 bg-[#15332B] hover:bg-[#0F241E] text-white font-medium rounded-lg text-xs transition-colors"
-                    >
-                      Sign In / Create Account
-                    </button>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      <button
+                        onClick={() => openAuth('login')}
+                        className="py-2 bg-[#15332B] hover:bg-[#0F241E] text-white font-medium rounded-lg text-xs transition-colors"
+                      >
+                        Sign In
+                      </button>
+                      <button
+                        onClick={() => openAuth('register')}
+                        className="py-2 bg-[#F4F4F2] hover:bg-[#E5E5E0] text-[#141413] font-medium rounded-lg text-xs transition-colors"
+                      >
+                        Register
+                      </button>
+                    </div>
                   </div>
                 )}
 
@@ -316,7 +479,21 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
                   >
                     <span className="flex items-center gap-2">
                       <Package className="w-3.5 h-3.5 text-[#6E6E6A]" />
-                      Buyer Panel &amp; Orders
+                      My Orders &amp; Tracking
+                    </span>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      setPortal('customer');
+                      navigate('account', 'addresses');
+                      setAccountDropdownOpen(false);
+                    }}
+                    className="w-full text-left px-3 py-2 rounded-lg hover:bg-[#F4F4F2] flex items-center justify-between"
+                  >
+                    <span className="flex items-center gap-2">
+                      <MapPin className="w-3.5 h-3.5 text-[#6E6E6A]" />
+                      Saved Addresses
                     </span>
                   </button>
 
@@ -393,27 +570,23 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
 
           <div className="grid grid-cols-2 gap-2 text-xs font-medium">
             <button
-              onClick={() => handlePortalSwitch('customer', 'shop')}
+              onClick={() => {
+                setSearchCategory('ALL');
+                setSearchQuery('');
+                handlePortalSwitch('customer', 'shop');
+              }}
               className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E0] text-left"
             >
               All Products
             </button>
             <button
-              onClick={() => {
-                setPortal('customer');
-                navigate('shop', 'MOUNTAIN_FOODS');
-                setMobileMenuOpen(false);
-              }}
+              onClick={() => handlePortalSwitch('customer', 'shop', 'MOUNTAIN_FOODS')}
               className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E0] text-left"
             >
               Dry Fruits
             </button>
             <button
-              onClick={() => {
-                setPortal('customer');
-                navigate('shop', 'SALAJEET');
-                setMobileMenuOpen(false);
-              }}
+              onClick={() => handlePortalSwitch('customer', 'shop', 'SALAJEET')}
               className="p-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E0] text-left text-[#15332B] font-semibold"
             >
               Salajeet
@@ -427,12 +600,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
           </div>
         </div>
       )}
-
-      <AuthModal
-        isOpen={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
-        targetPortal="buyer"
-      />
     </header>
   );
 };

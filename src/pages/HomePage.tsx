@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { ProductCard } from '../components/common/ProductCard';
 import { SEED_REGIONS } from '../data/seedData';
@@ -8,7 +8,10 @@ import {
   ShieldCheck,
   QrCode,
   Truck,
-  MapPin
+  MapPin,
+  Zap,
+  TicketPercent,
+  Check
 } from 'lucide-react';
 import { ProductCategory } from '../types';
 
@@ -17,9 +20,37 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
-  const { products, sellers, setPortal } = useApp();
-  const [activeTab, setActiveTab] = useState<'ALL' | 'SALAJEET' | 'MOUNTAIN_FOODS' | 'NATURAL_WELLNESS'>('ALL');
+  const {
+    products,
+    sellers,
+    setPortal,
+    flashSaleEndsAt,
+    vouchers,
+    appliedVoucher,
+    applyVoucher,
+    showToast
+  } = useApp();
+  const [activeTab, setActiveTab] = useState<'ALL' | 'SALAJEET' | 'MOUNTAIN_FOODS' | 'NATURAL_WELLNESS' | 'SEASONAL_SPECIALS'>('ALL');
   const [selectedRegionId, setSelectedRegionId] = useState<string>('reg_hunza');
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
+  const [countdown, setCountdown] = useState({ hours: '06', mins: '42', secs: '00' });
+
+  useEffect(() => {
+    const tick = () => {
+      const diff = Math.max(0, flashSaleEndsAt.getTime() - Date.now());
+      const hrs = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      setCountdown({
+        hours: String(hrs).padStart(2, '0'),
+        mins: String(mins).padStart(2, '0'),
+        secs: String(secs).padStart(2, '0')
+      });
+    };
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, [flashSaleEndsAt]);
 
   const selectedRegion = SEED_REGIONS.find((r) => r.id === selectedRegionId) || SEED_REGIONS[0];
 
@@ -31,10 +62,34 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
     });
   }, [products, sellers]);
 
+  const flashDeals = useMemo(() => {
+    return [...approvedProducts]
+      .filter((p) => p.compareAtPricePKR && p.compareAtPricePKR > p.pricePKR && p.stockQuantity > 0)
+      .sort((a, b) => {
+        const discA = ((a.compareAtPricePKR! - a.pricePKR) / a.compareAtPricePKR!) * 100;
+        const discB = ((b.compareAtPricePKR! - b.pricePKR) / b.compareAtPricePKR!) * 100;
+        return discB - discA;
+      })
+      .slice(0, 4);
+  }, [approvedProducts]);
+
   const filteredProducts = useMemo(() => {
     if (activeTab === 'ALL') return approvedProducts;
     return approvedProducts.filter((p) => p.category === activeTab);
   }, [approvedProducts, activeTab]);
+
+  const handleCollectVoucher = (code: string) => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).catch(() => {});
+    }
+    setCopiedCode(code);
+    const res = applyVoucher(code);
+    if (res.success) {
+      showToast(`Voucher ${code} applied to your bag!`);
+    } else {
+      showToast(`Voucher code ${code} copied — ${res.message}`);
+    }
+  };
 
   const CATEGORIES: {
     category: ProductCategory;
@@ -140,7 +195,133 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         </div>
       </section>
 
-      {/* 3. Three Core Categories */}
+      {/* 3. Collectible Daraz-Style Vouchers Strip */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+        <div className="bg-white border border-[#E5E5E0] rounded-2xl p-4 sm:p-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <TicketPercent className="w-4 h-4 text-[#15332B]" />
+              <h2 className="text-sm font-semibold text-[#141413]">
+                SARO Vouchers &amp; Harvest Savings
+              </h2>
+            </div>
+            <span className="text-[11px] text-[#6E6E6A] hidden sm:inline">
+              Click to copy &amp; apply at checkout
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {vouchers.map((v) => {
+              const isApplied = appliedVoucher?.code === v.code;
+              const isCopied = copiedCode === v.code;
+              return (
+                <div
+                  key={v.code}
+                  className={`p-3.5 rounded-xl border flex items-center justify-between gap-3 transition-colors ${
+                    isApplied
+                      ? 'border-[#15332B] bg-[#F4F4F2]'
+                      : 'border-[#E5E5E0] bg-[#FAFAFA] hover:border-[#15332B]/40'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono font-semibold text-xs text-[#15332B]">
+                        {v.code}
+                      </span>
+                      {v.isFlashDeal && (
+                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">
+                          Hot
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[11px] text-[#6E6E6A] mt-0.5 line-clamp-1">
+                      {v.description}
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={() => handleCollectVoucher(v.code)}
+                    className={`px-3 py-1.5 rounded-lg text-[11px] font-medium shrink-0 inline-flex items-center gap-1 transition-colors ${
+                      isApplied || isCopied
+                        ? 'bg-[#15332B] text-white'
+                        : 'bg-white border border-[#E5E5E0] text-[#141413] hover:border-[#15332B]'
+                    }`}
+                  >
+                    {(isApplied || isCopied) && <Check className="w-3 h-3" />}
+                    <span>{isApplied ? 'Applied' : isCopied ? 'Copied' : 'Collect'}</span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Daraz-Style Flash Sale / Hot Mountain Deals */}
+      {flashDeals.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+          <div className="bg-white border border-[#E5E5E0] rounded-2xl p-5 sm:p-6 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E5E0] pb-4">
+              <div className="flex flex-wrap items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-lg bg-[#15332B] text-white flex items-center justify-center">
+                    <Zap className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h2 className="text-lg font-semibold text-[#141413] tracking-tight">
+                      Flash Sale Deals
+                    </h2>
+                    <p className="text-[11px] text-[#6E6E6A]">
+                      Direct harvest savings • Limited batch stock
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5 text-xs font-mono tabular-nums">
+                  <span className="text-[#6E6E6A] font-sans text-[11px] mr-1">Ending in:</span>
+                  <span className="px-2 py-1 rounded bg-[#141413] text-white font-semibold">
+                    {countdown.hours}
+                  </span>
+                  <span className="text-[#141413] font-bold">:</span>
+                  <span className="px-2 py-1 rounded bg-[#141413] text-white font-semibold">
+                    {countdown.mins}
+                  </span>
+                  <span className="text-[#141413] font-bold">:</span>
+                  <span className="px-2 py-1 rounded bg-[#15332B] text-white font-semibold">
+                    {countdown.secs}
+                  </span>
+                </div>
+              </div>
+
+              <button
+                onClick={() => {
+                  setPortal('customer');
+                  navigate('shop');
+                }}
+                className="text-xs font-medium text-[#15332B] hover:underline inline-flex items-center gap-1 self-start sm:self-auto"
+              >
+                <span>Shop All Deals</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {flashDeals.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  onSelect={(slug) => {
+                    setPortal('customer');
+                    navigate('product', slug);
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 5. Three Core Categories */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <div className="flex items-end justify-between">
           <div>
@@ -189,7 +370,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
         </div>
       </section>
 
-      {/* 4. Curated Product Catalog */}
+      {/* 6. Curated Product Catalog */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E5E0] pb-4">
           <div>
@@ -197,7 +378,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               Approved Marketplace Listings
             </span>
             <h2 className="text-2xl font-semibold text-[#141413] tracking-tight mt-1">
-              Featured Products
+              Just For You — Featured Harvest
             </h2>
           </div>
 
@@ -206,7 +387,8 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
               { id: 'ALL', label: 'All' },
               { id: 'SALAJEET', label: 'Salajeet' },
               { id: 'MOUNTAIN_FOODS', label: 'Dry Fruits' },
-              { id: 'NATURAL_WELLNESS', label: 'Honey & Wellness' }
+              { id: 'NATURAL_WELLNESS', label: 'Honey & Wellness' },
+              { id: 'SEASONAL_SPECIALS', label: 'Seasonal' }
             ].map((tab) => (
               <button
                 key={tab.id}

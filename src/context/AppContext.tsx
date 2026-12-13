@@ -32,12 +32,24 @@ export interface ImpersonationState {
   reason?: string;
 }
 
+export interface AuthModalOptions {
+  tab?: 'login' | 'register';
+  reason?: string;
+  onSuccess?: () => void;
+}
+
 interface AppContextType {
   // Authentication & Session
   authToken: string | null;
   currentUser: User | null;
   isAuthenticated: boolean;
   impersonation: ImpersonationState;
+  authModalOpen: boolean;
+  authModalTab: 'login' | 'register';
+  authModalReason?: string;
+  authModalOnSuccess?: () => void;
+  openAuthModal: (options?: AuthModalOptions) => void;
+  closeAuthModal: () => void;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   register: (data: {
     name: string;
@@ -260,6 +272,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalTab, setAuthModalTab] = useState<'login' | 'register'>('login');
+  const [authModalReason, setAuthModalReason] = useState<string | undefined>(undefined);
+  const [authModalOnSuccess, setAuthModalOnSuccess] = useState<(() => void) | undefined>(undefined);
+
+  const openAuthModal = useCallback((options?: AuthModalOptions) => {
+    setAuthModalTab(options?.tab || 'login');
+    setAuthModalReason(options?.reason);
+    setAuthModalOnSuccess(() => options?.onSuccess);
+    setAuthModalOpen(true);
+  }, []);
+
+  const closeAuthModal = useCallback(() => {
+    setAuthModalOpen(false);
+    setAuthModalReason(undefined);
+    setAuthModalOnSuccess(undefined);
+  }, []);
 
   // Vouchers
   const [vouchers] = useState<Voucher[]>(INITIAL_VOUCHERS);
@@ -968,6 +997,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // CART & WISHLIST HELPERS
   // ----------------------------------------------------
   const addToCart = (product: Product, quantity = 1, openDrawer = true) => {
+    if (product.stockQuantity <= 0) {
+      showToast(`"${product.name}" is currently out of stock`);
+      return;
+    }
     setCart((prev) => {
       const existing = prev.find((item) => item.product.id === product.id);
       if (existing) {
@@ -1103,6 +1136,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentUser,
         isAuthenticated: Boolean(authToken && currentUser),
         impersonation,
+        authModalOpen,
+        authModalTab,
+        authModalReason,
+        authModalOnSuccess,
+        openAuthModal,
+        closeAuthModal,
         login,
         register,
         logout,

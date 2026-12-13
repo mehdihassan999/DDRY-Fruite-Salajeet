@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useApp } from '../../context/AppContext';
 import {
   Lock,
@@ -8,30 +9,54 @@ import {
   User as UserIcon,
   Phone,
   ArrowRight,
-  ShieldAlert
+  ShieldAlert,
+  Eye,
+  EyeOff,
+  Info
 } from 'lucide-react';
 
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   targetPortal?: 'admin' | 'buyer' | 'wholesale' | 'operations' | 'quality' | 'finance' | 'support';
+  initialTab?: 'login' | 'register';
+  reason?: string;
   onSuccess?: () => void;
 }
 
 export const AuthModal: React.FC<AuthModalProps> = ({
   isOpen,
   onClose,
+  initialTab = 'login',
+  reason,
   onSuccess
 }) => {
   const { login, register } = useApp();
-  const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
+  const [activeTab, setActiveTab] = useState<'login' | 'register'>(initialTab);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setActiveTab(initialTab);
+      setError(null);
+    }
+  }, [isOpen, initialTab]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -44,8 +69,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       const res = await login(email.trim(), password);
       setIsLoading(false);
       if (res.success) {
-        if (onSuccess) onSuccess();
+        const callback = onSuccess;
         onClose();
+        if (callback) callback();
       } else {
         setError(res.error || 'Invalid credentials. Please verify your email and password.');
       }
@@ -71,8 +97,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
       setIsLoading(false);
       if (res.success) {
-        if (onSuccess) onSuccess();
+        const callback = onSuccess;
         onClose();
+        if (callback) callback();
       } else {
         setError(res.error || 'Registration failed. Try a different email address.');
       }
@@ -88,10 +115,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setError(null);
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs font-sans">
+  const modalContent = (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs font-sans overflow-y-auto"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+    >
       <div
-        className="relative w-full max-w-md bg-white rounded-2xl shadow-xl border border-[#E5E5E0] overflow-hidden"
+        className="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-[#E5E5E0] overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -105,13 +137,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 SARO Buyer Account
               </span>
               <p className="text-xs text-white/75 mt-0.5">
-                Sign in or create a buyer account
+                Sign in with email &amp; password or create an account
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
             className="text-white/70 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+            aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
@@ -120,6 +154,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {/* Tabs */}
         <div className="flex border-b border-[#E5E5E0] bg-[#FAFAFA] px-6 pt-3 text-xs font-medium">
           <button
+            type="button"
             onClick={() => {
               setActiveTab('login');
               setError(null);
@@ -133,6 +168,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             Sign In
           </button>
           <button
+            type="button"
             onClick={() => {
               setActiveTab('register');
               setError(null);
@@ -147,7 +183,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 space-y-4 max-h-[78vh] overflow-y-auto">
+        <div className="p-6 space-y-4 max-h-[76vh] overflow-y-auto">
+          {reason && (
+            <div className="p-3 rounded-lg bg-[#15332B]/5 border border-[#15332B]/20 text-[#15332B] text-xs flex items-start gap-2">
+              <Info className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{reason}</span>
+            </div>
+          )}
+
           {error && (
             <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2">
               <ShieldAlert className="w-4 h-4 shrink-0 text-rose-600" />
@@ -158,7 +201,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {activeTab === 'login' && (
             <form onSubmit={handleLoginSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#6E6E6A] mb-1">Email</label>
+                <label className="block text-xs font-medium text-[#6E6E6A] mb-1">Email Address</label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-[#6E6E6A] absolute left-3 top-2.5" />
                   <input
@@ -177,13 +220,21 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <div className="relative">
                   <Key className="w-4 h-4 text-[#6E6E6A] absolute left-3 top-2.5" />
                   <input
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••••••"
-                    className="w-full pl-9 pr-3 py-2 bg-[#FAFAFA] border border-[#E5E5E0] rounded-lg text-sm text-[#141413] focus:outline-none focus:border-[#15332B]"
+                    className="w-full pl-9 pr-10 py-2 bg-[#FAFAFA] border border-[#E5E5E0] rounded-lg text-sm text-[#141413] focus:outline-none focus:border-[#15332B]"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-2.5 text-[#6E6E6A] hover:text-[#141413]"
+                    aria-label="Toggle password visibility"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
                 </div>
               </div>
 
@@ -192,9 +243,23 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 disabled={isLoading}
                 className="w-full py-2.5 px-4 bg-[#15332B] hover:bg-[#0F241E] text-white font-medium rounded-lg text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                <span>{isLoading ? 'Signing in...' : 'Sign In'}</span>
+                <span>{isLoading ? 'Signing in...' : 'Sign In & Continue'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
+
+              <p className="text-center text-xs text-[#6E6E6A]">
+                New to SARO?{' '}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('register');
+                    setError(null);
+                  }}
+                  className="text-[#15332B] font-semibold hover:underline"
+                >
+                  Create an account
+                </button>
+              </p>
 
               <div className="pt-3 border-t border-[#E5E5E0] space-y-2">
                 <div className="flex items-center justify-between text-[11px] text-[#6E6E6A]">
@@ -216,7 +281,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {activeTab === 'register' && (
             <form onSubmit={handleRegisterSubmit} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-medium text-[#6E6E6A] mb-1">Full Name</label>
+                <label className="block text-xs font-medium text-[#6E6E6A] mb-1">Full Name *</label>
                 <div className="relative">
                   <UserIcon className="w-4 h-4 text-[#6E6E6A] absolute left-3 top-2.5" />
                   <input
@@ -231,7 +296,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#6E6E6A] mb-1">Email</label>
+                <label className="block text-xs font-medium text-[#6E6E6A] mb-1">Email Address *</label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-[#6E6E6A] absolute left-3 top-2.5" />
                   <input
@@ -260,18 +325,26 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#6E6E6A] mb-1">Password</label>
+                <label className="block text-xs font-medium text-[#6E6E6A] mb-1">Password *</label>
                 <div className="relative">
                   <Key className="w-4 h-4 text-[#6E6E6A] absolute left-3 top-2.5" />
                   <input
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     required
                     minLength={6}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Min 6 characters"
-                    className="w-full pl-9 pr-3 py-2 bg-[#FAFAFA] border border-[#E5E5E0] rounded-lg text-sm text-[#141413] focus:outline-none focus:border-[#15332B]"
+                    className="w-full pl-9 pr-10 py-2 bg-[#FAFAFA] border border-[#E5E5E0] rounded-lg text-sm text-[#141413] focus:outline-none focus:border-[#15332B]"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-2.5 text-[#6E6E6A] hover:text-[#141413]"
+                    aria-label="Toggle password visibility"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
                 </div>
               </div>
 
@@ -280,12 +353,28 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 disabled={isLoading}
                 className="w-full py-2.5 bg-[#15332B] text-white font-medium rounded-lg text-sm hover:bg-[#0F241E] transition-colors disabled:opacity-50"
               >
-                {isLoading ? 'Creating Account...' : 'Create Buyer Account'}
+                {isLoading ? 'Creating Account...' : 'Create Account & Continue'}
               </button>
+
+              <p className="text-center text-xs text-[#6E6E6A]">
+                Already have an account?{' '}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('login');
+                    setError(null);
+                  }}
+                  className="text-[#15332B] font-semibold hover:underline"
+                >
+                  Sign In
+                </button>
+              </p>
             </form>
           )}
         </div>
       </div>
     </div>
   );
+
+  return createPortal(modalContent, document.body);
 };
