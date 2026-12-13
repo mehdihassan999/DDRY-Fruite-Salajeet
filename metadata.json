@@ -1,0 +1,6 @@
+{
+  "name": "SARO - Modern Mountain Luxury (Gilgit-Baltistan)",
+  "description": "Curated multi-vendor marketplace for authentic dry fruits, wild honey, natural wellness, and heritage handicrafts from Gilgit-Baltistan, Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

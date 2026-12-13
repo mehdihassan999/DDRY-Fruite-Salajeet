@@ -1,0 +1,1420 @@
+{
+  "users": [
+    {
+      "id": "usr_super_admin",
+      "name": "Taimoor Baig",
+      "email": "admin@karakoramorigin.com",
+      "phone": "+92 300 5551234",
+      "role": "SUPER_ADMIN",
+      "isActive": true,
+      "createdAt": "2026-01-10T10:00:00Z",
+      "updatedAt": "2026-08-20T10:00:00Z",
+      "passwordHash": "1b30bb2b73d96590e33e068f17802c0f3362ed7302bda12b9c578c5269ea04fa766d9df97b3412fd8d258c0605797f3c7a90e2fb16f868e86263926b90c7e017",
+      "permissions": [
+        "ALL",
+        "USERS_MANAGE",
+        "IMPERSONATE",
+        "SELLERS_APPROVE",
+        "PRODUCTS_APPROVE",
+        "ORDERS_MANAGE",
+        "PAYOUTS_APPROVE",
+        "FINANCE_VIEW",
+        "AUDIT_VIEW",
+        "SETTINGS_MANAGE"
+      ],
+      "isSuspended": false
+    },
+    {
+      "id": "usr_ops_mgr",
+      "name": "Sobia Karim",
+      "email": "operations@karakoramorigin.com",
+      "phone": "+92 321 4449876",
+      "role": "OPERATIONS_MANAGER",
+      "isActive": true,
+      "createdAt": "2026-02-01T10:00:00Z",
+      "updatedAt": "2026-08-20T10:00:00Z",
+      "passwordHash": "1b30bb2b73d96590e33e068f17802c0f3362ed7302bda12b9c578c5269ea04fa766d9df97b3412fd8d258c0605797f3c7a90e2fb16f868e86263926b90c7e017",
+      "permissions": [
+        "ORDERS_MANAGE",
+        "SHIPMENTS_MANAGE",
+        "INVENTORY_VIEW",
+        "SELLERS_VIEW",
+        "RETURNS_MANAGE"
+      ],
+      "isSuspended": false
+    },
+    {
+      "id": "usr_qc_mgr",
+      "name": "Dr. Aslam Gilgiti",
+      "email": "qc@karakoramorigin.com",
+      "phone": "+92 333 7776543",
+      "role": "QUALITY_MANAGER",
+      "isActive": true,
+      "createdAt": "2026-02-15T10:00:00Z",
+      "updatedAt": "2026-08-20T10:00:00Z",
+      "passwordHash": "1b30bb2b73d96590e33e068f17802c0f3362ed7302bda12b9c578c5269ea04fa766d9df97b3412fd8d258c0605797f3c7a90e2fb16f868e86263926b90c7e017",
+      "permissions": [
+        "PRODUCTS_QC",
+        "TRACEABILITY_MANAGE",
+        "CERTIFICATES_ISSUE",
+        "LAB_TESTS_RECORD",
+        "PRODUCTS_APPROVE"
+      ],
+      "isSuspended": false
+    },
+    {
+      "id": "usr_fin_mgr",
+      "name": "Kamran Ali",
+      "email": "finance@karakoramorigin.com",
+      "phone": "+92 312 8882345",
+      "role": "FINANCE_MANAGER",
+      "isActive": true,
+      "createdAt": "2026-03-01T10:00:00Z",
+      "updatedAt": "2026-08-20T10:00:00Z",
+      "passwordHash": "1b30bb2b73d96590e33e068f17802c0f3362ed7302bda12b9c578c5269ea04fa766d9df97b3412fd8d258c0605797f3c7a90e2fb16f868e86263926b90c7e017",
+      "permissions": [
+        "PAYOUTS_APPROVE",
+        "PAYOUTS_EXECUTE",
+        "FINANCE_VIEW",
+        "ESCROW_MANAGE",
+        "REFUNDS_PROCESS",
+        "COMMISSIONS_MANAGE"
+      ],
+      "isSuspended": false
+    },
+    {
+      "id": "usr_support",
+      "name": "Nida Batool",
+      "email": "support@karakoramorigin.com",
+      "phone": "+92 345 6667890",
+      "role": "CUSTOMER_SUPPORT",
+      "isActive": true,
+      "createdAt": "2026-03-10T10:00:00Z",
+      "updatedAt": "2026-08-20T10:00:00Z",
+      "passwordHash": "1b30bb2b73d96590e33e068f17802c0f3362ed7302bda12b9c578c5269ea04fa766d9df97b3412fd8d258c0605797f3c7a90e2fb16f868e86263926b90c7e017",
+      "permissions": [
+        "TICKETS_MANAGE",
+        "CUSTOMERS_VIEW",
+        "ORDERS_VIEW",
+        "RETURNS_VIEW",
+        "DISPUTES_RESOLVE"
+      ],
+      "isSuspended": false
+    },
+    {
+      "id": "usr_seller_hunza",
+      "name": "Master Farooq Hunzai",
+      "email": "farooq@hunzaorganic.pk",
+      "phone": "+92 355 5123987",
+      "role": "SELLER",
+      "sellerId": "sel_hunza_organics",
+      "isActive": true,
+      "createdAt": "2026-01-20T10:00:00Z",
+      "updatedAt": "2026-08-20T10:00:00Z",
+      "passwordHash": "1b30bb2b73d96590e33e068f17802c0f3362ed7302bda12b9c578c5269ea04fa766d9df97b3412fd8d258c0605797f3c7a90e2fb16f868e86263926b90c7e017",
+      "permissions": [
+        "SELLER_PRODUCTS_MANAGE",
+        "SELLER_ORDERS_VIEW",
+        "SELLER_SHIPMENTS_DISPATCH",
+        "SELLER_PAYOUTS_REQUEST",
+        "SELLER_STORE_SETTINGS"
+      ],
+      "isSuspended": false
+    },
+    {
+      "id": "usr_seller_crafts",
+      "name": "Bibi Zeenat",
+      "email": "zeenat@karimabadcrafts.org",
+      "phone": "+92 355 5871234",
+      "role": "SELLER",
+      "sellerId": "sel_karimabad_crafts",
+      "isActive": true,
+      "createdAt": "2026-02-12T10:00:00Z",
+      "updatedAt": "2026-08-20T10:00:00Z",
+      "passwordHash": "1b30bb2b73d96590e33e068f17802c0f3362ed7302bda12b9c578c5269ea04fa766d9df97b3412fd8d258c0605797f3c7a90e2fb16f868e86263926b90c7e017",
+      "permissions": [
+        "SELLER_PRODUCTS_MANAGE",
+        "SELLER_ORDERS_VIEW",
+        "SELLER_SHIPMENTS_DISPATCH",
+        "SELLER_PAYOUTS_REQUEST",
+        "SELLER_STORE_SETTINGS"
+      ],
+      "isSuspended": false
+    },
+    {
+      "id": "usr_seller_pending",
+      "name": "Haji Muhammad Ali",
+      "email": "ali@baltistancoop.pk",
+      "phone": "+92 355 4912200",
+      "role": "SELLER",
+      "sellerId": "sel_baltistan_pending",
+      "isActive": true,
+      "createdAt": "2026-08-24T09:00:00Z",
+      "updatedAt": "2026-08-24T09:00:00Z",
+      "passwordHash": "1b30bb2b73d96590e33e068f17802c0f3362ed7302bda12b9c578c5269ea04fa766d9df97b3412fd8d258c0605797f3c7a90e2fb16f868e86263926b90c7e017",
+      "permissions": [
+        "SELLER_PRODUCTS_MANAGE",
+        "SELLER_ORDERS_VIEW",
+        "SELLER_SHIPMENTS_DISPATCH",
+        "SELLER_PAYOUTS_REQUEST",
+        "SELLER_STORE_SETTINGS"
+      ],
+      "isSuspended": false
+    },
+    {
+      "id": "usr_buyer_demo",
+      "name": "Hamza Tariq",
+      "email": "hamza.tariq@gmail.com",
+      "phone": "+92 301 8899771",
+      "role": "BUYER",
+      "isActive": true,
+      "createdAt": "2026-04-10T10:00:00Z",
+      "updatedAt": "2026-08-20T10:00:00Z",
+      "passwordHash": "1b30bb2b73d96590e33e068f17802c0f3362ed7302bda12b9c578c5269ea04fa766d9df97b3412fd8d258c0605797f3c7a90e2fb16f868e86263926b90c7e017",
+      "permissions": [
+        "BUYER_ORDERS_VIEW",
+        "BUYER_REVIEWS_WRITE",
+        "BUYER_TICKETS_CREATE",
+        "BUYER_ACCOUNT_MANAGE"
+      ],
+      "isSuspended": false
+    }
+  ],
+  "products": [
+    {
+      "id": "prod_apricot_halman",
+      "name": "Hunza Heirloom Royal Halman Sun-Dried Apricots (Sulfur-Free)",
+      "slug": "hunza-heirloom-royal-halman-sun-dried-apricots",
+      "sku": "SR-HNZ-APR-001",
+      "shortDescription": "Sweet heirloom Halman apricots harvested at 2,438m in Hunza and sun-dried on clean slate trays with zero preservatives.",
+      "longDescription": "Directly sourced from Master Farooq’s centuries-old family orchards in Ganish. Halman apricots are prized for their caramel sweetness, soft texture, and dense mineral profile. Zero sulfur dioxide bleaching—preserving natural dark amber color.",
+      "category": "MOUNTAIN_FOODS",
+      "subcategory": "Dry Fruits",
+      "brand": "Hunza Heritage Dry Fruits",
+      "sellerId": "sel_hunza_organics",
+      "sellerName": "Hunza Heritage Dry Fruits",
+      "producerId": "prod_farooq_hunza",
+      "producerName": "Master Farooq Hunzai",
+      "ownershipModel": "THIRD_PARTY_SELLER",
+      "pricePKR": 1850,
+      "compareAtPricePKR": 2200,
+      "commissionPercent": 10,
+      "stockQuantity": 240,
+      "reservedQuantity": 12,
+      "minOrderQuantity": 1,
+      "maxOrderQuantity": 20,
+      "country": "Pakistan",
+      "provinceRegion": "Gilgit-Baltistan",
+      "district": "Hunza",
+      "valley": "Central Hunza",
+      "village": "Ganish Old Settlement",
+      "altitudeMeters": 2438,
+      "grade": "Imperial Reserve",
+      "ingredients": [
+        "100% Pure Sun-Dried Halman Apricots"
+      ],
+      "weightGrams": 500,
+      "processingMethod": "Hand-picked at peak ripeness, hand-pitted, and sun-dried under clean high-altitude UV mountain light.",
+      "harvestYear": 2026,
+      "batchNumber": "HNZ-APR-2026-B18",
+      "traceCode": "GB-HUN-APR-2026-081",
+      "qualityStatus": "PASSED",
+      "certifications": [
+        "PCSIR Verified Chemical Free",
+        "Zero Added Sugar",
+        "Glacial Melt Irrigated"
+      ],
+      "mainImage": "/src/assets/images/product_dried_apricots_1794724686488.jpg",
+      "galleryImages": [
+        "/src/assets/images/product_dried_apricots_1794724686488.jpg",
+        "/src/assets/images/product_mountain_nuts_1794724686461.jpg"
+      ],
+      "status": "APPROVED",
+      "isFeatured": true,
+      "rating": 4.95,
+      "reviewCount": 68,
+      "createdAt": "2026-01-22T08:00:00Z",
+      "updatedAt": "2026-08-20T08:00:00Z"
+    },
+    {
+      "id": "prod_chilgoza_pine_nuts",
+      "name": "Wild Harvested Diamer Pine Nuts (Jumbo Roasted Chilgoza)",
+      "slug": "wild-harvested-diamer-chilgoza-pine-nuts",
+      "sku": "SR-DMR-CHL-002",
+      "shortDescription": "Wild-harvested Pinus gerardiana nuts gathered from old-growth Himalayan pine forests around Nanga Parbat.",
+      "longDescription": "Diamer and Astore produce some of the largest, sweetest, and most buttery Chilgoza pine nuts. Hand-gathered from alpine pine trees, lightly roasted, and sealed to preserve delicate aromatic oils.",
+      "category": "MOUNTAIN_FOODS",
+      "subcategory": "Dry Fruits & Nuts",
+      "brand": "SARO Reserve Direct",
+      "sellerId": "sel_platform_direct",
+      "sellerName": "SARO Reserve Direct",
+      "producerId": "prod_farooq_hunza",
+      "producerName": "Karim Khan & Sons Collective",
+      "ownershipModel": "PLATFORM_OWNED",
+      "pricePKR": 4800,
+      "compareAtPricePKR": 5500,
+      "commissionPercent": 0,
+      "stockQuantity": 95,
+      "reservedQuantity": 4,
+      "minOrderQuantity": 1,
+      "maxOrderQuantity": 10,
+      "country": "Pakistan",
+      "provinceRegion": "Gilgit-Baltistan",
+      "district": "Diamer & Astore",
+      "valley": "Chilas Alpine Ridge",
+      "village": "Bunji & Rama Border",
+      "altitudeMeters": 2700,
+      "grade": "Imperial Reserve",
+      "ingredients": [
+        "100% Wild Chilgoza Pine Nuts in Shell"
+      ],
+      "weightGrams": 500,
+      "processingMethod": "Wild hand-cone harvesting, natural sun-drying, manual sorting.",
+      "harvestYear": 2026,
+      "batchNumber": "DMR-CHL-2026-B02",
+      "traceCode": "GB-DMR-CHL-2026-099",
+      "qualityStatus": "PASSED",
+      "certifications": [
+        "Wild Forest Sourced",
+        "Grade-A Jumbo Certified"
+      ],
+      "mainImage": "/src/assets/images/product_mountain_nuts_1794724686461.jpg",
+      "galleryImages": [
+        "/src/assets/images/product_mountain_nuts_1794724686461.jpg",
+        "/src/assets/images/product_dried_apricots_1794724686488.jpg"
+      ],
+      "status": "APPROVED",
+      "isFeatured": true,
+      "rating": 4.9,
+      "reviewCount": 38,
+      "createdAt": "2026-03-01T08:00:00Z",
+      "updatedAt": "2026-08-20T08:00:00Z"
+    },
+    {
+      "id": "prod_skardu_walnuts_almonds",
+      "name": "Skardu Organic Paper-Shell Walnuts & Sweet Mountain Almonds",
+      "slug": "skardu-organic-paper-shell-walnuts-almonds",
+      "sku": "SR-SKD-NUT-003",
+      "shortDescription": "Crisp thin-shell Kagzi walnuts and organic sweet almonds hand-sorted from Baltistan glacial terraces.",
+      "longDescription": "Grown in mineral-rich sandy loam along the Indus and Shigar tributaries. Easily cracked by hand, packed with cold-climate omega-3 fatty acids and fresh nutty crunch.",
+      "category": "MOUNTAIN_FOODS",
+      "subcategory": "Dry Fruits & Nuts",
+      "brand": "Hunza Heritage Dry Fruits",
+      "sellerId": "sel_hunza_organics",
+      "sellerName": "Hunza Heritage Dry Fruits",
+      "producerId": "prod_farooq_hunza",
+      "producerName": "Master Farooq Hunzai",
+      "ownershipModel": "THIRD_PARTY_SELLER",
+      "pricePKR": 2350,
+      "compareAtPricePKR": 2700,
+      "commissionPercent": 10,
+      "stockQuantity": 140,
+      "reservedQuantity": 5,
+      "minOrderQuantity": 1,
+      "maxOrderQuantity": 15,
+      "country": "Pakistan",
+      "provinceRegion": "Gilgit-Baltistan",
+      "district": "Skardu",
+      "valley": "Skardu & Hunza Terraces",
+      "village": "Altit & Kharpocho",
+      "altitudeMeters": 2300,
+      "grade": "Organic Certified",
+      "ingredients": [
+        "60% Paper-Shell Walnuts",
+        "40% Organic Sweet Mountain Almonds"
+      ],
+      "weightGrams": 750,
+      "processingMethod": "Fresh autumn shake-harvest, air cured on slatted cedar racks.",
+      "harvestYear": 2026,
+      "batchNumber": "SKD-NUT-2026-B11",
+      "traceCode": "GB-HUN-APR-2026-081",
+      "qualityStatus": "PASSED",
+      "certifications": [
+        "100% Organic Orchard",
+        "Unbleached Natural Shell"
+      ],
+      "mainImage": "/src/assets/images/product_mountain_nuts_1794724686461.jpg",
+      "galleryImages": [
+        "/src/assets/images/product_mountain_nuts_1794724686461.jpg",
+        "/src/assets/images/product_dried_apricots_1794724686488.jpg"
+      ],
+      "status": "APPROVED",
+      "isFeatured": true,
+      "rating": 4.91,
+      "reviewCount": 29,
+      "createdAt": "2026-03-14T08:00:00Z",
+      "updatedAt": "2026-08-20T08:00:00Z"
+    },
+    {
+      "id": "prod_pattu_shawl",
+      "name": "Handspun Karakoram Pattu Wool Shawl (Natural Walnut Dye)",
+      "slug": "handspun-karakoram-pattu-sheep-wool-shawl",
+      "sku": "SR-HNZ-TXT-004",
+      "shortDescription": "Woven on wooden foot looms in Karimabad by women master artisans using 100% local mountain sheep wool.",
+      "longDescription": "Native high-altitude sheep wool is hand-sheared, washed in glacial meltwater, spun on drop spindles, and woven on wooden pit-looms. Borders feature traditional Silk Route cross-stitch embroidery.",
+      "category": "HERITAGE_CRAFTS",
+      "subcategory": "Handicrafts & Textiles",
+      "brand": "Karimabad Artisan Handicrafts",
+      "sellerId": "sel_karimabad_crafts",
+      "sellerName": "Karimabad Artisan Handicrafts",
+      "producerId": "prod_zeenat_karimabad",
+      "producerName": "Bibi Zeenat",
+      "ownershipModel": "THIRD_PARTY_SELLER",
+      "pricePKR": 16500,
+      "compareAtPricePKR": 19500,
+      "commissionPercent": 8,
+      "stockQuantity": 18,
+      "reservedQuantity": 2,
+      "minOrderQuantity": 1,
+      "maxOrderQuantity": 3,
+      "country": "Pakistan",
+      "provinceRegion": "Gilgit-Baltistan",
+      "district": "Hunza",
+      "valley": "Central Hunza",
+      "village": "Karimabad",
+      "altitudeMeters": 2450,
+      "grade": "Master Artisan Grade",
+      "weightGrams": 620,
+      "dimensionsCm": "210 x 100 cm",
+      "processingMethod": "Hand-sheared sheep wool, walnut husk & madder root dyeing, woven over 45 artisan hours.",
+      "traceCode": "GB-HUN-PAT-2026-014",
+      "qualityStatus": "PASSED",
+      "certifications": [
+        "GB Heritage Guild Certified",
+        "100% Pure Virgin Wool",
+        "Fair Trade Verified"
+      ],
+      "mainImage": "/src/assets/images/product_handloom_shawl_1794724686984.jpg",
+      "galleryImages": [
+        "/src/assets/images/product_handloom_shawl_1794724686984.jpg",
+        "/src/assets/images/hero_minimal_artisan_1794724686602.jpg"
+      ],
+      "status": "APPROVED",
+      "isFeatured": true,
+      "rating": 4.96,
+      "reviewCount": 22,
+      "createdAt": "2026-02-20T08:00:00Z",
+      "updatedAt": "2026-08-20T08:00:00Z"
+    },
+    {
+      "id": "prod_walnut_tray",
+      "name": "Master Carved Skardu Solid Walnut Wood Dry-Fruit Platter",
+      "slug": "master-carved-skardu-walnut-wood-platter",
+      "sku": "SR-SKD-WOD-005",
+      "shortDescription": "Hand-turned and chiseled from seasoned mountain walnut heartwood in Skardu with traditional Balti geometric relief.",
+      "longDescription": "Crafted from 3-year cured mountain walnut timber naturally fallen during winter storms. Master woodcarvers finish each piece with food-safe raw walnut oil and zero synthetic lacquers.",
+      "category": "HERITAGE_CRAFTS",
+      "subcategory": "Woodcraft & Home",
+      "brand": "SARO Reserve Direct",
+      "sellerId": "sel_platform_direct",
+      "sellerName": "SARO Reserve Direct",
+      "producerId": "prod_mehdi_shigar",
+      "producerName": "Balti Woodcarvers Guild",
+      "ownershipModel": "PLATFORM_OWNED",
+      "pricePKR": 8500,
+      "compareAtPricePKR": 10500,
+      "commissionPercent": 0,
+      "stockQuantity": 25,
+      "reservedQuantity": 1,
+      "minOrderQuantity": 1,
+      "maxOrderQuantity": 4,
+      "country": "Pakistan",
+      "provinceRegion": "Gilgit-Baltistan",
+      "district": "Skardu",
+      "valley": "Skardu Valley",
+      "village": "Kharkoo",
+      "altitudeMeters": 2228,
+      "grade": "Master Artisan Grade",
+      "dimensionsCm": "35 x 35 x 6 cm",
+      "weightGrams": 1100,
+      "processingMethod": "3-year air seasoned walnut heartwood, hand chiseled, raw cold-pressed walnut oil polish.",
+      "traceCode": "GB-SKD-WOD-2026-051",
+      "qualityStatus": "PASSED",
+      "certifications": [
+        "Sustainably Sourced Timber",
+        "Food-Safe Oil Finish"
+      ],
+      "mainImage": "/src/assets/images/product_walnut_woodcraft_1794724687367.jpg",
+      "galleryImages": [
+        "/src/assets/images/product_walnut_woodcraft_1794724687367.jpg",
+        "/src/assets/images/hero_minimal_artisan_1794724686602.jpg"
+      ],
+      "status": "APPROVED",
+      "isFeatured": true,
+      "rating": 4.94,
+      "reviewCount": 16,
+      "createdAt": "2026-03-10T08:00:00Z",
+      "updatedAt": "2026-08-20T08:00:00Z"
+    },
+    {
+      "id": "prod_hunza_cap_throw",
+      "name": "Hand-Embroidered Hunza Wool Cap & Woven Sofa Throw Set",
+      "slug": "hand-embroidered-hunza-wool-cap-throw-set",
+      "sku": "SR-HNZ-EMB-006",
+      "shortDescription": "Traditional cross-stitch embroidered wool cap paired with an undyed herringbone mountain wool sofa throw.",
+      "longDescription": "Woven and stitched by women artisans in Karimabad. Features geometric mountain flora patterns in natural ivory, slate charcoal, and deep pine green threads.",
+      "category": "HERITAGE_CRAFTS",
+      "subcategory": "Handicrafts & Textiles",
+      "brand": "Karimabad Artisan Handicrafts",
+      "sellerId": "sel_karimabad_crafts",
+      "sellerName": "Karimabad Artisan Handicrafts",
+      "producerId": "prod_zeenat_karimabad",
+      "producerName": "Bibi Zeenat",
+      "ownershipModel": "THIRD_PARTY_SELLER",
+      "pricePKR": 7400,
+      "compareAtPricePKR": 8900,
+      "commissionPercent": 8,
+      "stockQuantity": 32,
+      "reservedQuantity": 0,
+      "minOrderQuantity": 1,
+      "maxOrderQuantity": 5,
+      "country": "Pakistan",
+      "provinceRegion": "Gilgit-Baltistan",
+      "district": "Hunza",
+      "valley": "Karimabad",
+      "village": "Baltit Fort Quarter",
+      "altitudeMeters": 2450,
+      "grade": "Master Artisan Grade",
+      "dimensionsCm": "Throw 180 x 130 cm",
+      "weightGrams": 840,
+      "processingMethod": "Pit-loom herringbone weave with hand-stitched silk embroidery.",
+      "traceCode": "GB-HUN-PAT-2026-014",
+      "qualityStatus": "PASSED",
+      "certifications": [
+        "Fair Trade Artisan Guild",
+        "100% Pure Mountain Wool"
+      ],
+      "mainImage": "/src/assets/images/hero_minimal_artisan_1794724686602.jpg",
+      "galleryImages": [
+        "/src/assets/images/hero_minimal_artisan_1794724686602.jpg",
+        "/src/assets/images/product_handloom_shawl_1794724686984.jpg"
+      ],
+      "status": "APPROVED",
+      "isFeatured": false,
+      "rating": 4.89,
+      "reviewCount": 19,
+      "createdAt": "2026-03-18T08:00:00Z",
+      "updatedAt": "2026-08-20T08:00:00Z"
+    },
+    {
+      "id": "prod_shigar_honey",
+      "name": "Raw Shigar Wild Mountain Blossom Honey (Unheated Alpine Nectar)",
+      "slug": "raw-shigar-wild-mountain-blossom-honey",
+      "sku": "SR-SHG-HON-007",
+      "shortDescription": "Unfiltered raw mono-floral honey harvested from wild Russian olive, alpine clover, and sage in Shigar Valley.",
+      "longDescription": "Harvested directly by Ghulam Mehdi Balti at 2,800m altitude. Never heated or micro-filtered, preserving active natural enzymes, pollen, and aromatic propolis.",
+      "category": "MOUNTAIN_FOODS",
+      "subcategory": "Honey & Sweeteners",
+      "brand": "SARO Reserve Direct",
+      "sellerId": "sel_platform_direct",
+      "sellerName": "SARO Reserve Direct",
+      "producerId": "prod_mehdi_shigar",
+      "producerName": "Ghulam Mehdi Balti",
+      "ownershipModel": "PLATFORM_OWNED",
+      "pricePKR": 2950,
+      "compareAtPricePKR": 3400,
+      "commissionPercent": 0,
+      "stockQuantity": 110,
+      "reservedQuantity": 5,
+      "minOrderQuantity": 1,
+      "maxOrderQuantity": 10,
+      "country": "Pakistan",
+      "provinceRegion": "Gilgit-Baltistan",
+      "district": "Shigar",
+      "valley": "Shigar Valley",
+      "village": "Alchodi",
+      "altitudeMeters": 2800,
+      "grade": "Premium Select",
+      "ingredients": [
+        "100% Pure Raw Wild Mountain Honey"
+      ],
+      "weightGrams": 500,
+      "processingMethod": "Cold spun extraction, gravity sedimented, zero heat treatment.",
+      "harvestYear": 2026,
+      "batchNumber": "SHG-HON-2026-B07",
+      "traceCode": "GB-SHG-HON-2026-042",
+      "qualityStatus": "PASSED",
+      "certifications": [
+        "Zero Sugar Adulteration Guarantee",
+        "Moisture <16.2% Lab Certified"
+      ],
+      "mainImage": "/src/assets/images/product_raw_honey_1794724686870.jpg",
+      "galleryImages": [
+        "/src/assets/images/product_raw_honey_1794724686870.jpg",
+        "/src/assets/images/product_dried_apricots_1794724686488.jpg"
+      ],
+      "status": "APPROVED",
+      "isFeatured": true,
+      "rating": 4.92,
+      "reviewCount": 45,
+      "createdAt": "2026-02-10T08:00:00Z",
+      "updatedAt": "2026-08-20T08:00:00Z"
+    },
+    {
+      "id": "prod_shilajit_gold",
+      "name": "Karakoram Glacier Gold-Grade Shilajit Resin (85% Fulvic Acid)",
+      "slug": "karakoram-pure-shilajit-resin-gold-grade",
+      "sku": "SR-SKD-SHL-008",
+      "shortDescription": "Harvested at 4,800m from Karakoram high rock crevices. Purified with spring water and solar-concentrated.",
+      "longDescription": "Triple-filtered in glacial spring water through traditional 40-day solar evaporation, retaining over 84 trace ionic minerals and an independently certified 85.4% fulvic acid concentration.",
+      "category": "NATURAL_WELLNESS",
+      "subcategory": "Traditional Wellness",
+      "brand": "SARO Reserve Direct",
+      "sellerId": "sel_platform_direct",
+      "sellerName": "SARO Reserve Direct",
+      "producerId": "prod_mehdi_shigar",
+      "producerName": "Ghulam Mehdi Balti",
+      "ownershipModel": "PLATFORM_OWNED",
+      "pricePKR": 4200,
+      "compareAtPricePKR": 4950,
+      "commissionPercent": 0,
+      "stockQuantity": 180,
+      "reservedQuantity": 8,
+      "minOrderQuantity": 1,
+      "maxOrderQuantity": 5,
+      "country": "Pakistan",
+      "provinceRegion": "Gilgit-Baltistan",
+      "district": "Shigar",
+      "valley": "Braldu Valley",
+      "village": "Askole Gateway",
+      "altitudeMeters": 4800,
+      "grade": "Imperial Reserve",
+      "ingredients": [
+        "100% Purified Karakoram Mineral Shilajit Pitch"
+      ],
+      "weightGrams": 30,
+      "processingMethod": "40-day solar evaporation with glacial spring water triple filtration.",
+      "harvestYear": 2026,
+      "batchNumber": "SHG-SHL-2026-B03",
+      "traceCode": "GB-GLG-SHL-2026-003",
+      "qualityStatus": "PASSED",
+      "certifications": [
+        "PCSIR Heavy Metal Free Certificate",
+        "Fulvic Acid 85.4% Verified"
+      ],
+      "mainImage": "/src/assets/images/product_raw_honey_1794724686870.jpg",
+      "galleryImages": [
+        "/src/assets/images/product_raw_honey_1794724686870.jpg",
+        "/src/assets/images/product_walnut_woodcraft_1794724687367.jpg"
+      ],
+      "status": "APPROVED",
+      "isFeatured": true,
+      "rating": 4.98,
+      "reviewCount": 114,
+      "createdAt": "2026-02-01T08:00:00Z",
+      "updatedAt": "2026-08-20T08:00:00Z"
+    },
+    {
+      "id": "prod_tumuro_tea",
+      "name": "Hunza Wild Tumuro Mountain Thyme Herbal Tea (3,500m Harvest)",
+      "slug": "hunza-wild-tumuro-mountain-thyme-herbal-tea",
+      "sku": "SR-HNZ-TEA-009",
+      "shortDescription": "Caffeine-free wild alpine thyme infusion gathered in Upper Hunza for natural digestion and clarity.",
+      "longDescription": "Wild-plucked during brief summer alpine bloom in Passu and shade-dried in stone rooms to lock in invigorating aromatic oils.",
+      "category": "NATURAL_WELLNESS",
+      "subcategory": "Herbal Teas",
+      "brand": "Hunza Heritage Dry Fruits",
+      "sellerId": "sel_hunza_organics",
+      "sellerName": "Hunza Heritage Dry Fruits",
+      "producerId": "prod_farooq_hunza",
+      "producerName": "Master Farooq Hunzai",
+      "ownershipModel": "THIRD_PARTY_SELLER",
+      "pricePKR": 1250,
+      "compareAtPricePKR": 1500,
+      "commissionPercent": 10,
+      "stockQuantity": 150,
+      "reservedQuantity": 6,
+      "minOrderQuantity": 1,
+      "maxOrderQuantity": 15,
+      "country": "Pakistan",
+      "provinceRegion": "Gilgit-Baltistan",
+      "district": "Hunza",
+      "valley": "Upper Hunza (Gojal)",
+      "village": "Passu High Meadows",
+      "altitudeMeters": 3500,
+      "grade": "Premium Select",
+      "ingredients": [
+        "100% Wild Karakoram Mountain Thyme (Tumuro Leaves & Blossom)"
+      ],
+      "weightGrams": 100,
+      "processingMethod": "Wild hand-gathered, natural mountain shade dried, hand-sifted.",
+      "harvestYear": 2026,
+      "batchNumber": "HNZ-TMR-2026-B09",
+      "traceCode": "GB-HUN-TMR-2026-033",
+      "qualityStatus": "PASSED",
+      "certifications": [
+        "100% Wild Alpine Flora",
+        "Zero Artificial Fragrances"
+      ],
+      "mainImage": "/src/assets/images/product_dried_apricots_1794724686488.jpg",
+      "galleryImages": [
+        "/src/assets/images/product_dried_apricots_1794724686488.jpg"
+      ],
+      "status": "APPROVED",
+      "isFeatured": false,
+      "rating": 4.88,
+      "reviewCount": 31,
+      "createdAt": "2026-03-05T08:00:00Z",
+      "updatedAt": "2026-08-20T08:00:00Z"
+    }
+  ],
+  "sellers": [
+    {
+      "id": "sel_platform_direct",
+      "userId": "usr_super_admin",
+      "businessName": "SARO Reserve Direct",
+      "ownerName": "Platform Sourcing Division",
+      "contactPerson": "Sobia Karim",
+      "email": "reserve@karakoramorigin.com",
+      "phone": "+92 5811 455001",
+      "cnicNumber": "71501-1234567-1",
+      "businessRegNumber": "GB-SEC-2025-001",
+      "district": "Gilgit & Shigar",
+      "valley": "Multi-Valley Direct",
+      "region": "Gilgit-Baltistan",
+      "address": "River Confluence Hub, Gilgit",
+      "categories": [
+        "MOUNTAIN_FOODS",
+        "NATURAL_WELLNESS",
+        "HERITAGE_CRAFTS"
+      ],
+      "description": "Direct-from-origin cooperative sourcing division providing centralized cold-chain packaging, PCSIR laboratory verification, and batch QR traceability.",
+      "status": "APPROVED",
+      "commissionRate": 0,
+      "altitude": "2,400m - 4,800m",
+      "bankDetails": {
+        "bankName": "Habib Bank Limited (HBL) Gilgit",
+        "accountTitle": "SARO Origin Provisions",
+        "accountNumber": "00123456789012",
+        "iban": "PK36HABB0000123456789012",
+        "branchCity": "Gilgit"
+      },
+      "logo": "/src/assets/images/hero_minimal_artisan_1794724686602.jpg",
+      "banner": "/src/assets/images/hero_minimal_artisan_1794724686602.jpg",
+      "documents": [
+        {
+          "id": "doc_1",
+          "type": "BUSINESS_REG",
+          "url": "/docs/secp_reg.pdf",
+          "verified": true,
+          "name": "SECP Incorporated Certificate"
+        }
+      ],
+      "rating": 4.96,
+      "totalSalesCount": 1420,
+      "totalRevenuePKR": 4850000,
+      "joinedAt": "2025-10-01"
+    },
+    {
+      "id": "sel_hunza_organics",
+      "userId": "usr_seller_hunza",
+      "businessName": "Hunza Heritage Dry Fruits",
+      "ownerName": "Master Farooq Hunzai",
+      "contactPerson": "Master Farooq Hunzai",
+      "email": "farooq@hunzaorganic.pk",
+      "phone": "+92 355 5123987",
+      "cnicNumber": "71101-9876543-1",
+      "businessRegNumber": "GB-COOP-2024-88",
+      "district": "Hunza",
+      "valley": "Gojal & Karimabad",
+      "region": "Gilgit-Baltistan",
+      "address": "Ganish Heritage Village, Hunza",
+      "categories": [
+        "MOUNTAIN_FOODS",
+        "NATURAL_WELLNESS"
+      ],
+      "description": "Organic mountain orchard collective representing 38 grower families in Hunza specializing in heirloom sulfur-free sundried apricots, almonds, walnuts, and wild thyme.",
+      "status": "APPROVED",
+      "commissionRate": 10,
+      "altitude": "2,438m",
+      "bankDetails": {
+        "bankName": "Bank of Khyber (BoK) Aliabad",
+        "accountTitle": "Hunza Heritage Dry Fruits",
+        "accountNumber": "098765432101",
+        "iban": "PK12BKHY0009876543210101",
+        "branchCity": "Aliabad Hunza"
+      },
+      "logo": "/src/assets/images/product_dried_apricots_1794724686488.jpg",
+      "banner": "/src/assets/images/product_mountain_nuts_1794724686461.jpg",
+      "documents": [
+        {
+          "id": "doc_3",
+          "type": "CNIC_FRONT",
+          "url": "/docs/cnic_f.jpg",
+          "verified": true,
+          "name": "CNIC Front Copy"
+        },
+        {
+          "id": "doc_4",
+          "type": "GB_DOMICILE",
+          "url": "/docs/domicile.jpg",
+          "verified": true,
+          "name": "Hunza Domicile Certificate"
+        }
+      ],
+      "rating": 4.92,
+      "totalSalesCount": 680,
+      "totalRevenuePKR": 1950000,
+      "joinedAt": "2026-01-20"
+    },
+    {
+      "id": "sel_karimabad_crafts",
+      "userId": "usr_seller_crafts",
+      "businessName": "Karimabad Artisan Handicrafts",
+      "ownerName": "Bibi Zeenat",
+      "contactPerson": "Bibi Zeenat",
+      "email": "zeenat@karimabadcrafts.org",
+      "phone": "+92 355 5871234",
+      "cnicNumber": "71101-3322110-8",
+      "district": "Hunza",
+      "valley": "Central Hunza",
+      "region": "Gilgit-Baltistan",
+      "address": "Main Bazaar, Karimabad, Hunza",
+      "categories": [
+        "HERITAGE_CRAFTS"
+      ],
+      "description": "Women-led artisan weaving cooperative producing handspun pattu wool shawls, embroidered Hunza caps, woven throws, and hand-carved wooden home accents.",
+      "status": "APPROVED",
+      "commissionRate": 8,
+      "altitude": "2,450m",
+      "bankDetails": {
+        "bankName": "First Women Bank Gilgit",
+        "accountTitle": "Karimabad Artisan Handicrafts",
+        "accountNumber": "554433221100",
+        "iban": "PK88FWBL0055443322110000",
+        "branchCity": "Gilgit"
+      },
+      "logo": "/src/assets/images/product_handloom_shawl_1794724686984.jpg",
+      "banner": "/src/assets/images/product_walnut_woodcraft_1794724687367.jpg",
+      "documents": [
+        {
+          "id": "doc_6",
+          "type": "BUSINESS_REG",
+          "url": "/docs/guild_cert.pdf",
+          "verified": true,
+          "name": "Artisan Cooperative Certificate"
+        }
+      ],
+      "rating": 4.98,
+      "totalSalesCount": 310,
+      "totalRevenuePKR": 1120000,
+      "joinedAt": "2026-02-12"
+    },
+    {
+      "id": "sel_baltistan_pending",
+      "userId": "usr_seller_pending",
+      "businessName": "Baltistan Walnut & Wool Cooperative",
+      "ownerName": "Haji Muhammad Ali",
+      "contactPerson": "Haji Muhammad Ali",
+      "email": "ali@baltistancoop.pk",
+      "phone": "+92 355 4912200",
+      "cnicNumber": "71301-7765432-9",
+      "businessRegNumber": "GB-SKD-2026-14",
+      "district": "Skardu",
+      "valley": "Khaplu & Shigar",
+      "region": "Gilgit-Baltistan",
+      "address": "Old Bazaar, Skardu, Baltistan",
+      "categories": [
+        "MOUNTAIN_FOODS",
+        "HERITAGE_CRAFTS"
+      ],
+      "description": "Newly registered Skardu artisan & orchard guild offering paper-shell walnuts, sun-dried mulberries, and hand-carved Balti walnut platters. Pending Admin verification.",
+      "status": "UNDER_REVIEW",
+      "commissionRate": 10,
+      "altitude": "2,280m",
+      "bankDetails": {
+        "bankName": "Meezan Bank Skardu",
+        "accountTitle": "Baltistan Walnut & Wool Cooperative",
+        "accountNumber": "020911223344",
+        "iban": "PK44MEZN00020911223344",
+        "branchCity": "Skardu"
+      },
+      "logo": "/src/assets/images/product_walnut_woodcraft_1794724687367.jpg",
+      "banner": "/src/assets/images/product_mountain_nuts_1794724686461.jpg",
+      "documents": [
+        {
+          "id": "doc_7",
+          "type": "CNIC_FRONT",
+          "url": "/docs/skardu_cnic.jpg",
+          "verified": false,
+          "name": "Applicant CNIC & Trade License"
+        }
+      ],
+      "rating": 5,
+      "totalSalesCount": 0,
+      "totalRevenuePKR": 0,
+      "joinedAt": "2026-08-24"
+    }
+  ],
+  "traceabilityRecords": {
+    "GB-HUN-APR-2026-081": {
+      "traceCode": "GB-HUN-APR-2026-081",
+      "productId": "prod_apricot_halman",
+      "productName": "Hunza Heirloom Royal Halman Sun-Dried Apricots (Sulfur-Free)",
+      "batchNumber": "HNZ-APR-2026-B18",
+      "producerName": "Master Farooq Hunzai",
+      "producerVillage": "Ganish Old Settlement",
+      "producerValley": "Central Hunza Valley",
+      "district": "Hunza District",
+      "sellerName": "Hunza Heritage Dry Fruits",
+      "harvestOrMiningDate": "2026-07-28",
+      "processingDate": "2026-08-04",
+      "qcInspectionDate": "2026-08-10",
+      "qcInspectorName": "Dr. Aslam Gilgiti (Chief Food Scientist, GB QC Directorate)",
+      "qcScore": 99.2,
+      "certificateNumber": "PCSIR-GB-2026-7789",
+      "certificateIssuer": "PCSIR & GB Food Safety Authority",
+      "packagingDate": "2026-08-12",
+      "storageFacility": "SARO Climate-Controlled Logistics Hub, Gilgit",
+      "tamperProofSealId": "SEAL-GB-8849-0182",
+      "gpsCoordinates": {
+        "lat": 36.3167,
+        "lng": 74.65
+      },
+      "timeline": [
+        {
+          "title": "Orchard Hand-Harvest",
+          "location": "Ganish Valley Terraces, Hunza (2,438m)",
+          "date": "2026-07-28 07:30",
+          "actor": "Master Farooq Hunzai & Family",
+          "description": "Heirloom Halman apricots hand-picked at peak natural sugar brix (22.5° Brix) without synthetic fertilizers.",
+          "status": "COMPLETED",
+          "badge": "Glacial Fed"
+        },
+        {
+          "title": "Slate Sun-Drying & Pitting",
+          "location": "Clean Mountain Drying Trays, Central Hunza",
+          "date": "2026-08-04 14:00",
+          "actor": "Hunza Heritage Dry Fruits",
+          "description": "Manually pitted and dried under high-UV mountain light with 0% sulfur dioxide.",
+          "status": "COMPLETED",
+          "badge": "Chemical-Free"
+        },
+        {
+          "title": "Quality & Microbiological Inspection",
+          "location": "PCSIR Testing Center, Gilgit",
+          "date": "2026-08-10 11:15",
+          "actor": "Dr. Aslam Gilgiti",
+          "description": "Moisture verified at 14.8%. Zero sulfur residues detected (0.00 ppm). Passed aflatoxin screening.",
+          "status": "COMPLETED",
+          "certificateDoc": "/docs/lab_pcsir_apricot.pdf",
+          "badge": "PCSIR Grade A+"
+        },
+        {
+          "title": "Vacuum Pack & Tamper Seal",
+          "location": "Central Logistics Hub, Gilgit",
+          "date": "2026-08-12 16:20",
+          "actor": "SARO Operations Hub",
+          "description": "Sealed in oxygen-barrier Kraft pouch with serial #SEAL-GB-8849-0182.",
+          "status": "COMPLETED",
+          "badge": "Tamper Sealed"
+        }
+      ],
+      "labTestResults": [
+        {
+          "parameter": "Sulfur Dioxide (SO2) Residue",
+          "result": "0.00 ppm (Not Detected)",
+          "benchmark": "< 10.0 ppm Organic",
+          "pass": true
+        },
+        {
+          "parameter": "Moisture Content",
+          "result": "14.8%",
+          "benchmark": "13.0% - 16.0%",
+          "pass": true
+        },
+        {
+          "parameter": "Natural Fruit Sugar",
+          "result": "68.4° Brix Dried",
+          "benchmark": "> 60.0° Brix",
+          "pass": true
+        },
+        {
+          "parameter": "Aflatoxin Screen",
+          "result": "Negative (< 0.5 ppb)",
+          "benchmark": "< 4.0 ppb",
+          "pass": true
+        }
+      ]
+    },
+    "GB-GLG-SHL-2026-003": {
+      "traceCode": "GB-GLG-SHL-2026-003",
+      "productId": "prod_shilajit_gold",
+      "productName": "Karakoram Glacier Gold-Grade Shilajit Resin (85% Fulvic Acid)",
+      "batchNumber": "SHG-SHL-2026-B03",
+      "producerName": "Ghulam Mehdi Balti",
+      "producerVillage": "Askole Gateway",
+      "producerValley": "Braldu Valley, Baltistan",
+      "district": "Shigar District",
+      "sellerName": "SARO Reserve Direct",
+      "harvestOrMiningDate": "2026-06-15",
+      "processingDate": "2026-07-25",
+      "qcInspectionDate": "2026-08-05",
+      "qcInspectorName": "Dr. Aslam Gilgiti & PCSIR Minerals Division",
+      "qcScore": 99.8,
+      "certificateNumber": "PCSIR-SHL-2026-9901",
+      "certificateIssuer": "PCSIR Phytochemical Laboratory",
+      "packagingDate": "2026-08-08",
+      "storageFacility": "SARO Cleanroom Storage, Gilgit",
+      "tamperProofSealId": "SEAL-GB-SHL-9901-44",
+      "gpsCoordinates": {
+        "lat": 35.6833,
+        "lng": 75.8167
+      },
+      "timeline": [
+        {
+          "title": "High Glacier Cliff Harvest (4,800m)",
+          "location": "Braldu Glacier Ridge, Baltistan",
+          "date": "2026-06-15 09:00",
+          "actor": "Askole Alpine Foragers",
+          "description": "Raw mineral exudate collected from high granite crevices.",
+          "status": "COMPLETED",
+          "badge": "4,800m Altitude"
+        },
+        {
+          "title": "Spring Dissolution & Solar Filtration",
+          "location": "Sun Concentration Facility, Shigar",
+          "date": "2026-07-25 18:00",
+          "actor": "Ghulam Mehdi",
+          "description": "Triple filtered in glacial spring water and sun-evaporated over 40 days.",
+          "status": "COMPLETED",
+          "badge": "40-Day Solar Pure"
+        },
+        {
+          "title": "Heavy Metal & Fulvic Acid Assay",
+          "location": "PCSIR Laboratories",
+          "date": "2026-08-05 10:00",
+          "actor": "Dr. Aslam Gilgiti",
+          "description": "ICP-MS testing confirmed heavy metals below WHO limits; fulvic acid verified at 85.4%.",
+          "status": "COMPLETED",
+          "badge": "Fulvic 85.4%"
+        },
+        {
+          "title": "Amber Glass Jarring",
+          "location": "Gilgit Hub",
+          "date": "2026-08-08 14:30",
+          "actor": "SARO Quality Team",
+          "description": "Sealed in UV-protective amber glass jar with tamper seal.",
+          "status": "COMPLETED",
+          "badge": "UV Glass"
+        }
+      ],
+      "labTestResults": [
+        {
+          "parameter": "Fulvic Acid Content",
+          "result": "85.4% Dry Basis",
+          "benchmark": "> 60.0%",
+          "pass": true
+        },
+        {
+          "parameter": "Lead (Pb)",
+          "result": "0.08 ppm",
+          "benchmark": "< 2.0 ppm (WHO)",
+          "pass": true
+        },
+        {
+          "parameter": "Arsenic (As)",
+          "result": "0.04 ppm",
+          "benchmark": "< 1.5 ppm (WHO)",
+          "pass": true
+        },
+        {
+          "parameter": "Water Solubility",
+          "result": "100% Clear Amber",
+          "benchmark": "Zero sediment",
+          "pass": true
+        }
+      ]
+    },
+    "GB-HUN-PAT-2026-014": {
+      "traceCode": "GB-HUN-PAT-2026-014",
+      "productId": "prod_pattu_shawl",
+      "productName": "Handspun Karakoram Pattu Wool Shawl (Natural Walnut Dye)",
+      "batchNumber": "HNZ-PAT-2026-B04",
+      "producerName": "Bibi Zeenat",
+      "producerVillage": "Karimabad",
+      "producerValley": "Central Hunza",
+      "district": "Hunza District",
+      "sellerName": "Karimabad Artisan Handicrafts",
+      "harvestOrMiningDate": "2026-04-10",
+      "processingDate": "2026-05-22",
+      "qcInspectionDate": "2026-06-05",
+      "qcInspectorName": "GB Heritage Craft Guild Council",
+      "qcScore": 99.5,
+      "certificateNumber": "GBHC-2026-3310",
+      "certificateIssuer": "GB Directorate of Culture & Heritage",
+      "packagingDate": "2026-06-09",
+      "storageFacility": "Karimabad Loom Studio, Hunza",
+      "tamperProofSealId": "SEAL-GB-CRAFT-3310",
+      "gpsCoordinates": {
+        "lat": 36.3263,
+        "lng": 74.6644
+      },
+      "timeline": [
+        {
+          "title": "Mountain Wool Shearing & Spinning",
+          "location": "Karimabad Guild, Hunza",
+          "date": "2026-04-10",
+          "actor": "Hunza Women Weavers Cooperative",
+          "description": "Native sheep wool washed in glacial meltwater and handspun on drop spindles.",
+          "status": "COMPLETED",
+          "badge": "100% Virgin Wool"
+        },
+        {
+          "title": "Walnut Husk Natural Dyeing & Pit-Loom Weaving",
+          "location": "Karimabad Weaving House",
+          "date": "2026-05-22",
+          "actor": "Bibi Zeenat",
+          "description": "45 hours of handloom weaving with botanical walnut husk dye and Silk Route stitch border.",
+          "status": "COMPLETED",
+          "badge": "Botanical Dye"
+        }
+      ],
+      "labTestResults": [
+        {
+          "parameter": "Fiber Composition",
+          "result": "100% Native Mountain Sheep Wool",
+          "benchmark": "100% Natural Fiber",
+          "pass": true
+        },
+        {
+          "parameter": "Dye Origin",
+          "result": "Walnut Husk & Madder Root",
+          "benchmark": "Zero Azo Synthetic Dyes",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "orders": [
+    {
+      "id": "ord_2026_001",
+      "orderNumber": "KO-2026-08819",
+      "buyerId": "usr_buyer_demo",
+      "buyerName": "Hamza Tariq",
+      "buyerEmail": "hamza.tariq@gmail.com",
+      "buyerPhone": "+92 301 8899771",
+      "items": [
+        {
+          "id": "oi_1",
+          "productId": "prod_apricot_halman",
+          "productName": "Hunza Heirloom Royal Halman Sun-Dried Apricots (Sulfur-Free)",
+          "productImage": "/src/assets/images/product_dried_apricots_1794724686488.jpg",
+          "sellerId": "sel_hunza_organics",
+          "sellerName": "Hunza Heritage Dry Fruits",
+          "producerName": "Master Farooq Hunzai",
+          "batchNumber": "HNZ-APR-2026-B18",
+          "traceCode": "GB-HUN-APR-2026-081",
+          "quantity": 2,
+          "unitPricePKR": 1850,
+          "totalPricePKR": 3700,
+          "sellerCommissionRate": 10,
+          "sellerPayoutAmountPKR": 3330
+        },
+        {
+          "id": "oi_2",
+          "productId": "prod_pattu_shawl",
+          "productName": "Handspun Karakoram Pattu Wool Shawl (Natural Walnut Dye)",
+          "productImage": "/src/assets/images/product_handloom_shawl_1794724686984.jpg",
+          "sellerId": "sel_karimabad_crafts",
+          "sellerName": "Karimabad Artisan Handicrafts",
+          "producerName": "Bibi Zeenat",
+          "batchNumber": "HNZ-PAT-2026-B04",
+          "traceCode": "GB-HUN-PAT-2026-014",
+          "quantity": 1,
+          "unitPricePKR": 16500,
+          "totalPricePKR": 16500,
+          "sellerCommissionRate": 8,
+          "sellerPayoutAmountPKR": 15180
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Hamza Tariq",
+        "phone": "+92 301 8899771",
+        "email": "hamza.tariq@gmail.com",
+        "addressLine1": "House 42-A, Street 18, Sector F-7/2",
+        "city": "Islamabad",
+        "provinceState": "Federal Capital",
+        "postalCode": "44000",
+        "country": "Pakistan"
+      },
+      "subtotalPKR": 20200,
+      "discountPKR": 500,
+      "shippingFeePKR": 0,
+      "totalAmountPKR": 19700,
+      "paymentMethod": "CARD",
+      "paymentStatus": "PAID",
+      "paymentTransactionId": "TXN-HBL-99238411",
+      "status": "IN_TRANSIT",
+      "shipments": [
+        {
+          "id": "shp_1",
+          "sellerId": "sel_hunza_organics",
+          "sellerName": "Hunza Heritage Dry Fruits",
+          "carrierName": "TCS Express Pakistan (Overnight Air)",
+          "trackingNumber": "TCS-9912004812",
+          "status": "IN_TRANSIT",
+          "shippedAt": "2026-08-25T11:00:00Z",
+          "estimatedDelivery": "2026-08-27T16:00:00Z",
+          "items": [
+            "oi_1"
+          ]
+        },
+        {
+          "id": "shp_2",
+          "sellerId": "sel_karimabad_crafts",
+          "sellerName": "Karimabad Artisan Handicrafts",
+          "carrierName": "Leopards Courier Service",
+          "trackingNumber": "LCS-88192004",
+          "status": "IN_TRANSIT",
+          "shippedAt": "2026-08-25T14:30:00Z",
+          "estimatedDelivery": "2026-08-27T14:00:00Z",
+          "items": [
+            "oi_2"
+          ]
+        }
+      ],
+      "notes": "Carefully packed artisanal items.",
+      "createdAt": "2026-08-24T14:20:00Z",
+      "updatedAt": "2026-08-25T14:30:00Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "rev_1",
+      "productId": "prod_apricot_halman",
+      "productName": "Hunza Heirloom Royal Halman Sun-Dried Apricots (Sulfur-Free)",
+      "buyerId": "usr_buyer_demo",
+      "buyerName": "Hamza Tariq",
+      "rating": 5,
+      "title": "Remarkable difference compared to regular market apricots",
+      "comment": "The flavor is naturally caramel-sweet. You can immediately tell these are sulfur-free by their deep amber color. The batch trace code links straight back to Ganish.",
+      "isVerifiedPurchase": true,
+      "sellerReply": "Thank you Hamza! Master Farooq and our farming families in Ganish appreciate your support.",
+      "status": "PUBLISHED",
+      "createdAt": "2026-08-15T12:00:00Z"
+    },
+    {
+      "id": "rev_2",
+      "productId": "prod_pattu_shawl",
+      "productName": "Handspun Karakoram Pattu Wool Shawl (Natural Walnut Dye)",
+      "buyerId": "usr_buyer_demo",
+      "buyerName": "Ayesha Siddiqui",
+      "rating": 5,
+      "title": "Heirloom weave quality and subtle walnut-husk tones",
+      "comment": "Warm, structured, and unmistakably handwoven. The embroidery along the border is clean and understated.",
+      "isVerifiedPurchase": true,
+      "status": "PUBLISHED",
+      "createdAt": "2026-08-18T16:00:00Z"
+    }
+  ],
+  "qas": [
+    {
+      "id": "qa_1",
+      "productId": "prod_apricot_halman",
+      "productName": "Hunza Heirloom Royal Halman Sun-Dried Apricots (Sulfur-Free)",
+      "question": "Are these apricots truly sulfur-free? Why are they dark amber rather than bright yellow?",
+      "askedBy": "Taimur K. (Lahore)",
+      "askedDate": "2026-08-18",
+      "answer": "Yes! Commercial bright orange apricots are treated with sulfur dioxide gas. Authentic organic apricots from Hunza sun-dry under mountain solar rays to a rich dark caramel-amber hue with zero chemicals and 100% natural sweetness.",
+      "answeredBy": "Master Farooq Hunzai (Producer)",
+      "answeredDate": "2026-08-19"
+    },
+    {
+      "id": "qa_2",
+      "productId": "prod_pattu_shawl",
+      "productName": "Handspun Karakoram Pattu Wool Shawl (Natural Walnut Dye)",
+      "question": "Is the wool 100% pure mountain sheep fleece and naturally dyed?",
+      "askedBy": "Sana M. (Islamabad)",
+      "askedDate": "2026-08-20",
+      "answer": "Yes, each shawl is handspun from native Hunza sheep wool and dyed exclusively using botanical walnut husks and madder root without synthetic chemicals.",
+      "answeredBy": "Bibi Zeenat (Karimabad Artisan Guild)",
+      "answeredDate": "2026-08-21"
+    }
+  ],
+  "ledgerEntries": [
+    {
+      "id": "led_1",
+      "sellerId": "sel_hunza_organics",
+      "orderId": "ord_2026_001",
+      "type": "ORDER_CREDIT",
+      "amountPKR": 3700,
+      "balanceAfterPKR": 45200,
+      "description": "Gross credit for Order #KO-2026-08819 (2x Halman Apricots)",
+      "createdAt": "2026-08-24T14:20:00Z"
+    },
+    {
+      "id": "led_2",
+      "sellerId": "sel_hunza_organics",
+      "orderId": "ord_2026_001",
+      "type": "COMMISSION_DEBIT",
+      "amountPKR": 370,
+      "balanceAfterPKR": 44830,
+      "description": "Marketplace commission 10% on Order #KO-2026-08819",
+      "createdAt": "2026-08-24T14:20:01Z"
+    },
+    {
+      "id": "led_3",
+      "sellerId": "sel_karimabad_crafts",
+      "orderId": "ord_2026_001",
+      "type": "ORDER_CREDIT",
+      "amountPKR": 16500,
+      "balanceAfterPKR": 98400,
+      "description": "Gross credit for Order #KO-2026-08819 (1x Pattu Wool Shawl)",
+      "createdAt": "2026-08-24T14:20:02Z"
+    }
+  ],
+  "payouts": [
+    {
+      "id": "pay_001",
+      "sellerId": "sel_hunza_organics",
+      "sellerName": "Hunza Heritage Dry Fruits",
+      "amountPKR": 125000,
+      "bankAccount": "Bank of Khyber (BoK) Aliabad - PK12BKHY0009876543210101",
+      "status": "PAID",
+      "referenceNumber": "IBFT-BOK-9921884",
+      "requestedAt": "2026-08-10T10:00:00Z",
+      "processedAt": "2026-08-12T14:00:00Z",
+      "adminNotes": "Bi-weekly seller disbursement verified against completed deliveries."
+    },
+    {
+      "id": "pay_002",
+      "sellerId": "sel_karimabad_crafts",
+      "sellerName": "Karimabad Artisan Handicrafts",
+      "amountPKR": 84000,
+      "bankAccount": "First Women Bank Gilgit - PK88FWBL0055443322110000",
+      "status": "PAYOUT_REQUESTED",
+      "requestedAt": "2026-08-24T09:30:00Z",
+      "adminNotes": "Awaiting finance manager release."
+    }
+  ],
+  "tickets": [
+    {
+      "id": "tkt_101",
+      "ticketNumber": "TKT-2026-881",
+      "userId": "usr_buyer_demo",
+      "userName": "Hamza Tariq",
+      "userRole": "BUYER",
+      "userEmail": "hamza.tariq@gmail.com",
+      "category": "SHIPPING",
+      "subject": "Delivery window confirmation for TCS overnight shipment",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "relatedOrderId": "ord_2026_001",
+      "messages": [
+        {
+          "id": "msg_1",
+          "senderName": "Hamza Tariq",
+          "senderRole": "BUYER",
+          "text": "Hello, could you confirm whether the parcel arrives in Islamabad before Thursday noon?",
+          "createdAt": "2026-08-25T15:00:00Z"
+        },
+        {
+          "id": "msg_2",
+          "senderName": "Nida Batool",
+          "senderRole": "CUSTOMER_SUPPORT",
+          "text": "Hello Hamza! Your TCS consignment has cleared the Gilgit hub and is scheduled for Thursday morning delivery.",
+          "createdAt": "2026-08-25T15:45:00Z"
+        }
+      ],
+      "createdAt": "2026-08-25T15:00:00Z",
+      "updatedAt": "2026-08-25T15:45:00Z"
+    }
+  ],
+  "wholesaleLeads": [
+    {
+      "id": "whl_1",
+      "companyName": "Serena Hotels Hospitality Group",
+      "contactPerson": "Adnan Qureshi",
+      "email": "procurement@serena.com.pk",
+      "phone": "+92 51 2874000",
+      "country": "Pakistan",
+      "businessType": "Hospitality",
+      "categoriesOfInterest": [
+        "MOUNTAIN_FOODS",
+        "HERITAGE_CRAFTS"
+      ],
+      "estimatedVolume": "250 kg / month dried fruits & guest suite wool throws",
+      "customRequirements": "Custom carved walnut trays and packaged dried apricots.",
+      "status": "PROPOSAL_SENT",
+      "createdAt": "2026-08-20T11:00:00Z"
+    },
+    {
+      "id": "whl_2",
+      "companyName": "Al-Barakah Gourmet Foods LLC",
+      "contactPerson": "Tariq Al-Mansoor",
+      "email": "tariq@albarakah-gourmet.ae",
+      "phone": "+971 4 3991200",
+      "country": "United Arab Emirates",
+      "businessType": "Distributor",
+      "categoriesOfInterest": [
+        "MOUNTAIN_FOODS",
+        "NATURAL_WELLNESS"
+      ],
+      "estimatedVolume": "500 kg export lot of Hunza Halman apricots & raw honey",
+      "customRequirements": "Export phytosanitary certificates and bilingual lab reports.",
+      "status": "QUALIFIED",
+      "createdAt": "2026-08-22T09:15:00Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud_1",
+      "actorId": "usr_qc_mgr",
+      "actorName": "Dr. Aslam Gilgiti",
+      "actorRole": "QUALITY_MANAGER",
+      "action": "QC_INSPECTION_PASSED",
+      "entity": "Product Batch",
+      "entityId": "HNZ-APR-2026-B18",
+      "details": "Verified zero sulfur additives for Halman apricots. Generated trace code GB-HUN-APR-2026-081.",
+      "timestamp": "2026-08-10T11:15:00Z"
+    },
+    {
+      "id": "aud_2",
+      "actorId": "usr_super_admin",
+      "actorName": "Taimoor Baig",
+      "actorRole": "SUPER_ADMIN",
+      "action": "SELLER_APPROVED",
+      "entity": "Seller Profile",
+      "entityId": "sel_hunza_organics",
+      "details": "Approved store documents and domicile verification for Hunza Heritage Dry Fruits.",
+      "timestamp": "2026-01-20T14:30:00Z"
+    },
+    {
+      "id": "aud_3",
+      "actorId": "usr_fin_mgr",
+      "actorName": "Kamran Ali",
+      "actorRole": "FINANCE_MANAGER",
+      "action": "PAYOUT_PROCESSED",
+      "entity": "Seller Payout",
+      "entityId": "pay_001",
+      "details": "Released PKR 125,000 disbursement to Hunza Heritage Dry Fruits.",
+      "timestamp": "2026-08-12T14:00:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif_1",
+      "userId": "usr_super_admin",
+      "title": "New Store Registration Awaiting Approval",
+      "message": "Baltistan Walnut & Wool Cooperative submitted store verification documents.",
+      "type": "SECURITY",
+      "read": false,
+      "createdAt": "2026-08-24T09:05:00Z"
+    },
+    {
+      "id": "notif_2",
+      "userId": "usr_seller_hunza",
+      "title": "Order Dispatched",
+      "message": "Order #KO-2026-08819 is in transit via TCS Express.",
+      "type": "ORDER",
+      "read": true,
+      "createdAt": "2026-08-25T11:00:00Z"
+    }
+  ],
+  "meta": {
+    "version": "4.0.0-minimal-handicrafts-dryfruits",
+    "lastSaved": "2026-11-16T07:03:33.434Z",
+    "totalMutations": 0
+  }
+}
